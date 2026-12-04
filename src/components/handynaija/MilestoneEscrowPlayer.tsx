@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const ESCROW_VIDEO_SRC = "/videos/Milestone%20Escrow%20prototype.mov";
+const ESCROW_VIDEO_SRC = "/videos/escrow-loop.mp4";
 const FALLBACK_DURATION_SEC = 15.36;
 
 interface EscrowStep {
@@ -47,13 +47,33 @@ export default function MilestoneEscrowPlayer() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(FALLBACK_DURATION_SEC);
-  const [videoReady, setVideoReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
 
   const activeStepIndex = getStepIndexForTime(currentTime);
   const progress =
     duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
 
-  // Smooth 60fps progress sync with real <video> (or simulated fallback if unavailable)
+  // Sync initial state on mount in case <video> already loaded before React hydrated
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (Number.isFinite(video.duration) && video.duration > 0) {
+      setDuration(video.duration);
+    }
+    setCurrentTime(video.currentTime || 0);
+
+    if (video.paused) {
+      video
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+    } else {
+      setIsPlaying(true);
+    }
+  }, []);
+
+  // Smooth 60fps progress sync with real <video> (or simulated fallback if video fails to load)
   useEffect(() => {
     if (!isPlaying) return;
 
@@ -66,14 +86,14 @@ export default function MilestoneEscrowPlayer() {
 
       const video = videoRef.current;
       if (
-        videoReady &&
+        !videoFailed &&
         video &&
         Number.isFinite(video.duration) &&
         video.duration > 0
       ) {
         setDuration(video.duration);
         setCurrentTime(video.currentTime);
-      } else if (!videoReady) {
+      } else if (videoFailed) {
         setCurrentTime((prev) => {
           const next = prev + dt;
           return next >= FALLBACK_DURATION_SEC
@@ -87,11 +107,11 @@ export default function MilestoneEscrowPlayer() {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [isPlaying, videoReady]);
+  }, [isPlaying, videoFailed]);
 
   const handleTogglePlay = () => {
     const video = videoRef.current;
-    if (video && videoReady) {
+    if (video && !videoFailed) {
       if (video.paused) {
         video.play().catch(() => {});
         setIsPlaying(true);
@@ -109,7 +129,7 @@ export default function MilestoneEscrowPlayer() {
     setCurrentTime(targetTime);
 
     const video = videoRef.current;
-    if (video && videoReady) {
+    if (video && !videoFailed) {
       video.currentTime = targetTime;
       video.play().catch(() => {});
     }
@@ -121,13 +141,13 @@ export default function MilestoneEscrowPlayer() {
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const video = videoRef.current;
     const totalDuration =
-      video && videoReady && Number.isFinite(video.duration) && video.duration > 0
+      video && !videoFailed && Number.isFinite(video.duration) && video.duration > 0
         ? video.duration
         : duration;
     const targetTime = ratio * totalDuration;
 
     setCurrentTime(targetTime);
-    if (video && videoReady) {
+    if (video && !videoFailed) {
       video.currentTime = targetTime;
     }
   };
@@ -136,60 +156,46 @@ export default function MilestoneEscrowPlayer() {
     <div className="bg-[#f0ede7] border border-[rgba(120,119,116,0.4)] rounded-[24px] p-[20px] sm:p-[28px] flex flex-col items-center gap-[28px] w-full">
       {/* iPhone Mockup Stage */}
       <div className="relative w-[224px] sm:w-[248px] h-[472px] sm:h-[522px] rounded-[44px] bg-[#161618] p-[8px] shadow-[0_24px_48px_-20px_rgba(15,23,42,0.3)] ring-1 ring-black/15 shrink-0">
-        {/* Dynamic Island */}
-        <div
-          aria-hidden="true"
-          className="absolute top-[15px] left-1/2 -translate-x-1/2 w-[72px] h-[20px] rounded-full bg-black z-20"
-        />
-
         {/* Phone Screen (concentric 36px inner radius, dark base to prevent edge gaps) */}
         <div className="relative size-full rounded-[36px] overflow-hidden bg-black">
-          {/* Poster Fallback */}
-          <img
-            src="/assets/handynaija/escrow-poster.png"
-            alt="HandyNaija Milestone Escrow screen"
-            className="absolute inset-0 size-full object-cover rounded-[36px]"
-          />
-
-          {/* Looping Video (15.36s Milestone Escrow prototype) */}
-          <video
-            ref={videoRef}
-            src={ESCROW_VIDEO_SRC}
-            poster="/assets/handynaija/escrow-poster.png"
-            autoPlay
-            loop
-            muted
-            playsInline
-            onLoadedMetadata={(e) => {
-              const v = e.currentTarget;
-              if (Number.isFinite(v.duration) && v.duration > 0) {
-                setDuration(v.duration);
-              }
-            }}
-            onLoadedData={(e) => {
-              const v = e.currentTarget;
-              if (Number.isFinite(v.duration) && v.duration > 0) {
-                setDuration(v.duration);
-              }
-              setVideoReady(true);
-            }}
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-            onError={() => setVideoReady(false)}
-            onTimeUpdate={(e) => {
-              const v = e.currentTarget;
-              if (Number.isFinite(v.duration) && v.duration > 0) {
-                setDuration(v.duration);
-                setCurrentTime(v.currentTime);
-              }
-            }}
-            onSeeked={(e) => {
-              setCurrentTime(e.currentTarget.currentTime);
-            }}
-            className={`absolute inset-0 size-full object-cover rounded-[36px] transition-opacity duration-300 ${
-              videoReady ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-          />
+          {videoFailed ? (
+            <img
+              src="/assets/handynaija/escrow-poster.png"
+              alt="HandyNaija Milestone Escrow screen"
+              className="absolute inset-0 size-full object-cover rounded-[36px]"
+            />
+          ) : (
+            <video
+              ref={videoRef}
+              src={ESCROW_VIDEO_SRC}
+              poster="/assets/handynaija/escrow-poster.png"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              onLoadedMetadata={(e) => {
+                const v = e.currentTarget;
+                if (Number.isFinite(v.duration) && v.duration > 0) {
+                  setDuration(v.duration);
+                }
+              }}
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              onError={() => setVideoFailed(true)}
+              onTimeUpdate={(e) => {
+                const v = e.currentTarget;
+                if (Number.isFinite(v.duration) && v.duration > 0) {
+                  setDuration(v.duration);
+                  setCurrentTime(v.currentTime);
+                }
+              }}
+              onSeeked={(e) => {
+                setCurrentTime(e.currentTarget.currentTime);
+              }}
+              className="absolute inset-0 size-full object-cover scale-[1.015] rounded-[36px]"
+            />
+          )}
         </div>
       </div>
 
