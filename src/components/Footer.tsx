@@ -65,6 +65,8 @@ export default function Footer() {
                       <img
                         src="/assets/footer-robot.png"
                         alt=""
+                        loading="lazy"
+                        decoding="async"
                         className="absolute h-[154.26%] w-[117.56%] left-0 top-[-22.16%] max-w-none pointer-events-none"
                       />
                     </span>
@@ -154,6 +156,8 @@ export default function Footer() {
             <img
               src="/assets/footer-stickers.png"
               alt="Design sticker badges collage"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 size-full object-cover select-none pointer-events-none"
             />
           </div>

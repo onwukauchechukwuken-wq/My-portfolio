@@ -39,9 +39,37 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Uche Onwuka — Product Designer",
+  metadataBase: new URL("https://ucheonwuka.site"),
+  title: {
+    default: "Uchechukwu Onwuka — Product Designer",
+    template: "%s — Uchechukwu Onwuka",
+  },
   description:
-    "Product Designer currently working at Heckerbella, based in Lagos, Nigeria. Designing user interfaces, end-to-end experiences, and modular component libraries.",
+    "Product Designer crafting clear, scalable systems for B2B software and consumer marketplaces. Based in Lagos, Nigeria.",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://ucheonwuka.site",
+    siteName: "Uchechukwu Onwuka",
+    title: "Uchechukwu Onwuka — Product Designer",
+    description:
+      "Product Designer crafting clear, scalable systems for B2B software and consumer marketplaces. Based in Lagos, Nigeria.",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Uchechukwu Onwuka — Product Designer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Uchechukwu Onwuka — Product Designer",
+    description:
+      "Product Designer crafting clear, scalable systems for B2B software and consumer marketplaces. Based in Lagos, Nigeria.",
+    images: ["/opengraph-image.png"],
+  },
 };
 
 export default function RootLayout({

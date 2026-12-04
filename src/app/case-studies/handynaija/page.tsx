@@ -7,9 +7,30 @@ import CoreFlowsSwitcher from "@/components/handynaija/CoreFlowsSwitcher";
 import BrandGuidelinesCarousel from "@/components/handynaija/BrandGuidelinesCarousel";
 
 export const metadata: Metadata = {
-  title: "HandyNaija Case Study — Uche Onwuka",
+  title: "HandyNaija Case Study",
   description:
-    "Turning informal artisan hiring into a trusted escrow workflow. Dual-sided mobile apps, structured scoping, and milestone escrow designed by Uche Onwuka.",
+    "Turning informal artisan hiring in Nigeria into a trusted milestone escrow marketplace—dual-sided mobile apps, structured scoping, and verified pros.",
+  openGraph: {
+    title: "HandyNaija Case Study — Uchechukwu Onwuka",
+    description:
+      "Turning informal artisan hiring in Nigeria into a trusted milestone escrow marketplace—dual-sided mobile apps, structured scoping, and verified pros.",
+    url: "https://ucheonwuka.site/case-studies/handynaija",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "HandyNaija Case Study — Uchechukwu Onwuka",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HandyNaija Case Study — Uchechukwu Onwuka",
+    description:
+      "Turning informal artisan hiring in Nigeria into a trusted milestone escrow marketplace—dual-sided mobile apps, structured scoping, and verified pros.",
+    images: ["/opengraph-image.png"],
+  },
 };
 
 const insightGroups = [
@@ -142,6 +163,7 @@ export default function HandyNaijaCaseStudyPage() {
               <img
                 src="/assets/Handynaija%20case%20study%20hero%20image.png"
                 alt="HandyNaija mobile app screens overview"
+                fetchPriority="high"
                 className="w-full h-auto block"
               />
             </div>
@@ -258,6 +280,8 @@ export default function HandyNaijaCaseStudyPage() {
                   <img
                     src="/assets/handynaija/persona-homeowner.png"
                     alt="The Homeowner"
+                    loading="lazy"
+                    decoding="async"
                     className="size-[60px] object-contain"
                   />
                   <div className="flex flex-col gap-[12px]">
@@ -295,6 +319,8 @@ export default function HandyNaijaCaseStudyPage() {
                   <img
                     src="/assets/handynaija/persona-technician.png"
                     alt="The Local Technician"
+                    loading="lazy"
+                    decoding="async"
                     className="size-[60px] object-contain"
                   />
                   <div className="flex flex-col gap-[12px]">
@@ -345,6 +371,8 @@ export default function HandyNaijaCaseStudyPage() {
                 <img
                   src="/assets/Handynaija%20User%20Flow1.png"
                   alt="HandyNaija Homeowner end-to-end user flow"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain block"
                 />
               </div>
@@ -352,6 +380,8 @@ export default function HandyNaijaCaseStudyPage() {
                 <img
                   src="/assets/Handynaija%20User%20Flow2.png"
                   alt="HandyNaija Artisan end-to-end user flow"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain block"
                 />
               </div>
@@ -561,6 +591,8 @@ export default function HandyNaijaCaseStudyPage() {
                   <img
                     src="/assets/project-heckerpeople-fg.jpg"
                     alt="HeckerPeople preview"
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
@@ -577,6 +609,8 @@ export default function HandyNaijaCaseStudyPage() {
                       <img
                         src="/assets/logo-rentimo.png"
                         alt="Rentimo logo"
+                        loading="lazy"
+                        decoding="async"
                         className="absolute h-[114.15%] w-[214.15%] left-[-57.13%] top-[-6.45%] max-w-none"
                       />
                     </div>
@@ -592,6 +626,8 @@ export default function HandyNaijaCaseStudyPage() {
                   <img
                     src="/assets/project-rentimo.jpg"
                     alt="Rentimo preview"
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>

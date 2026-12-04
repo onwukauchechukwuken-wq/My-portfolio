@@ -52,6 +52,8 @@ export default function ProjectsSection() {
               <img
                 src="/assets/laptop-emoji.png"
                 alt=""
+                loading="lazy"
+                decoding="async"
                 className="inline-block w-[34px] h-[28px] sm:w-[41.47px] sm:h-[34.72px] object-cover translate-y-[2px]"
               />
             </span>
@@ -179,6 +181,8 @@ export default function ProjectsSection() {
                   <img
                     src={project.imageSrc}
                     alt={`${project.name} showcase`}
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 size-full object-cover rounded-[16px] transition-transform duration-500 ease-out group-hover/card:scale-[1.03]"
                   />
                 ) : (
@@ -188,12 +192,16 @@ export default function ProjectsSection() {
                         src={project.imageBgSrc}
                         alt=""
                         aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
                         className="absolute h-[91.36%] left-[-20.09%] top-[8.64%] w-[138.4%] max-w-none"
                       />
                     )}
                     <img
                       src={project.imageSrc}
                       alt={`${project.name} showcase`}
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 size-full object-cover rounded-[16px]"
                     />
                   </div>

@@ -210,10 +210,12 @@ export default function CoreFlowsSwitcher() {
             <img
               src={activeFlow.posterSrc}
               alt={activeFlow.title}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 size-full object-cover object-top"
             />
 
-            {/* Looping Flow Video (/videos/flow-1.mp4 .. /videos/flow-5.mp4) */}
+            {/* Only mount the currently selected flow video; preload metadata only */}
             <video
               key={activeFlow.videoSrc}
               ref={videoRef}
@@ -223,6 +225,7 @@ export default function CoreFlowsSwitcher() {
               loop
               muted
               playsInline
+              preload="metadata"
               onLoadedData={() =>
                 setVideoReadyMap((prev) => ({ ...prev, [activeFlow.id]: true }))
               }

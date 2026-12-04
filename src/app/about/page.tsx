@@ -2,9 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About — Uche Onwuka",
+  title: "About",
   description:
-    "I’m Uche — I design clear systems for real-world products. Learn about my process, favorite tools, and work experience.",
+    "Learn about Uchechukwu Onwuka's design process, favorite tools, and work experience crafting B2B software and consumer marketplaces in Lagos, Nigeria.",
+  openGraph: {
+    title: "About — Uchechukwu Onwuka",
+    description:
+      "Learn about Uchechukwu Onwuka's design process, favorite tools, and work experience crafting B2B software and consumer marketplaces.",
+    url: "https://ucheonwuka.site/about",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "About Uchechukwu Onwuka — Product Designer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About — Uchechukwu Onwuka",
+    description:
+      "Learn about Uchechukwu Onwuka's design process, favorite tools, and work experience crafting B2B software and consumer marketplaces.",
+    images: ["/opengraph-image.png"],
+  },
 };
 
 const processSteps = [
@@ -187,6 +208,7 @@ export default function AboutPage() {
             <img
               src="/assets/about/portrait-uche.jpg"
               alt="Uche Onwuka portrait"
+              fetchPriority="high"
               className="absolute inset-0 size-full object-cover object-top rounded-[16px]"
             />
           </div>
@@ -223,6 +245,8 @@ export default function AboutPage() {
                       <img
                         src={step.icon}
                         alt=""
+                        loading="lazy"
+                        decoding="async"
                         className="absolute h-full left-[-11.26%] top-0 w-[121.32%] max-w-none"
                       />
                     </div>
@@ -231,6 +255,8 @@ export default function AboutPage() {
                       <img
                         src={step.icon}
                         alt=""
+                        loading="lazy"
+                        decoding="async"
                         className="size-full object-contain block"
                       />
                     </div>
@@ -275,6 +301,8 @@ export default function AboutPage() {
                     <img
                       src={tool.icon}
                       alt={`${tool.name} icon`}
+                      loading="lazy"
+                      decoding="async"
                       className={`absolute max-w-none ${tool.crop}`}
                     />
                   </div>
@@ -283,6 +311,8 @@ export default function AboutPage() {
                     <img
                       src={tool.icon}
                       alt={`${tool.name} icon`}
+                      loading="lazy"
+                      decoding="async"
                       className="size-full object-cover rounded-[8px]"
                     />
                   </div>
@@ -340,6 +370,8 @@ export default function AboutPage() {
                       <img
                         src="/assets/handyNaija%20Logo.png"
                         alt="HandyNaija logo"
+                        loading="lazy"
+                        decoding="async"
                         className="size-full object-contain block"
                       />
                     </div>
@@ -350,6 +382,8 @@ export default function AboutPage() {
                       <img
                         src="/assets/logo-rentimo.png"
                         alt="Rentimo logo"
+                        loading="lazy"
+                        decoding="async"
                         className="absolute h-[114.15%] w-[214.15%] left-[-57.13%] top-[-6.45%] max-w-none"
                       />
                     </div>

@@ -51,6 +51,8 @@ export default function SelectProShowcase() {
           <img
             src="/assets/Select%20Pro%20Img.png"
             alt="HandyNaija Select Pro mobile screen"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 size-full object-cover object-top select-none"
           />
         </div>

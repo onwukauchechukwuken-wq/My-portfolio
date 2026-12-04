@@ -124,6 +124,8 @@ export default function BrandGuidelinesCarousel() {
             <img
               src={slide.src}
               alt={slide.alt}
+              loading="lazy"
+              decoding="async"
               className="size-full object-cover block"
             />
           </div>

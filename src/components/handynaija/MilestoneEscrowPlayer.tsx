@@ -162,6 +162,8 @@ export default function MilestoneEscrowPlayer() {
             <img
               src="/assets/handynaija/escrow-poster.png"
               alt="HandyNaija Milestone Escrow screen"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 size-full object-cover rounded-[36px]"
             />
           ) : (
@@ -173,7 +175,7 @@ export default function MilestoneEscrowPlayer() {
               loop
               muted
               playsInline
-              preload="auto"
+              preload="metadata"
               onLoadedMetadata={(e) => {
                 const v = e.currentTarget;
                 if (Number.isFinite(v.duration) && v.duration > 0) {
