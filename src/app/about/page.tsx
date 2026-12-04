@@ -408,8 +408,10 @@ export default function AboutPage() {
 
           {/* Resume CTA Button (Standard Web Size, Full-Width on Mobile) */}
           <div className="pt-2 w-full sm:w-auto">
-            <Link
-              href="/resume"
+            <a
+              href="https://docs.google.com/document/d/1ofcypyU9xk9cnshQYRKn8mjdQsXvf6ql0kZ3oErnoLk/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group bg-black rounded-[10px] p-[1px] pb-[2px] h-[46px] sm:h-[42px] w-full sm:w-auto inline-flex transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_18px_-4px_rgba(0,0,0,0.35)] active:translate-y-0 active:scale-[0.98]"
             >
               <span className="w-full sm:w-auto h-full bg-gradient-to-b from-black to-[#444444] group-hover:from-[#1a1a1a] group-hover:to-[#525252] border-t border-l border-r border-[#646464] rounded-[9px] flex items-center justify-center gap-[6px] px-[18px] transition-colors duration-200">
@@ -424,7 +426,7 @@ export default function AboutPage() {
                   className="size-[16px] shrink-0 transition-transform duration-200 group-hover:translate-x-[1.5px] group-hover:-translate-y-[1.5px]"
                 />
               </span>
-            </Link>
+            </a>
           </div>
         </div>
       </section>

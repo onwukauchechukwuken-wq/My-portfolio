@@ -188,7 +188,7 @@ export default function HeroCarousel() {
   const renderCard = (card: PreviewCard, key: string) => (
     <div
       key={key}
-      className="relative shrink-0 w-[88vw] sm:w-[560px] lg:w-[686px] h-[300px] sm:h-[380px] lg:h-[450px] bg-[#f0ede7] border border-[rgba(120,119,116,0.4)] rounded-[24px] overflow-hidden flex items-center justify-center"
+      className="relative shrink-0 w-[88vw] sm:w-[560px] lg:w-[660px] h-[300px] sm:h-[360px] lg:h-[400px] bg-[#f0ede7] border border-[rgba(120,119,116,0.4)] rounded-[24px] overflow-hidden flex items-center justify-center"
     >
       {card.type === "single" ? (
         <div
@@ -220,7 +220,7 @@ export default function HeroCarousel() {
   return (
     <section
       aria-label="Selected UI Previews"
-      className="hidden md:block w-full relative border-y border-[#787774]/15 py-[48px] lg:py-[56px]"
+      className="hidden md:block w-full relative border-y border-[#787774]/15 py-[28px] lg:py-[36px]"
       onMouseEnter={() => {
         isHoveredRef.current = true;
       }}

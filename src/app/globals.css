@@ -127,10 +127,24 @@ body {
   animation: page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+@keyframes scroll-hint-wave {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-4px);
+  }
+}
+
+.scroll-hint-char {
+  animation: scroll-hint-wave 0.78s ease-in-out calc(var(--char-i, 0) * 0.028s) 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-icon-float,
   .animate-gentle-float,
-  .page-transition-enter {
+  .page-transition-enter,
+  .scroll-hint-char {
     animation: none;
   }
 }

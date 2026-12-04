@@ -6,11 +6,26 @@ import Link from "next/link";
 const EMAIL = "Onwukauchechukwuken@gmail.com";
 
 const socialLinks = [
-  { label: "Resume", href: "/resume", external: false },
-  { label: "X", href: "https://x.com", external: true },
-  { label: "Instagram", href: "https://instagram.com", external: true },
-  { label: "Linked In", href: "https://linkedin.com", external: true },
-  { label: "Pinterest", href: "https://pinterest.com", external: true },
+  {
+    label: "Resume",
+    href: "https://docs.google.com/document/d/1ofcypyU9xk9cnshQYRKn8mjdQsXvf6ql0kZ3oErnoLk/edit?usp=sharing",
+    external: true,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/keno_ux?fqnt=dXF3YmFpOTFybGJu&utm_source=qr",
+    external: true,
+  },
+  {
+    label: "Linked In",
+    href: "https://www.linkedin.com/in/uchechukwu-ken-onwuka-12218b1aa?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+    external: true,
+  },
+  {
+    label: "Pinterest",
+    href: "https://pin.it/4FSjUJWfB",
+    external: true,
+  },
 ];
 
 export default function Footer() {
@@ -85,17 +100,24 @@ export default function Footer() {
                 <p className="text-[15px] sm:text-[16px] leading-[1.2] text-[#57534e] text-center">
                   Contact me:
                 </p>
-                <div className="relative flex items-center gap-[6px] max-w-full">
+                <div className="relative flex items-center gap-[8px] max-w-full">
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="text-[15px] sm:text-[18px] font-medium leading-[1.3] text-[#0f172a] hover:opacity-75 transition-opacity break-all text-center"
+                    title="Send me an email"
+                  >
+                    {EMAIL}
+                  </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="group inline-flex items-center gap-[6px] text-[15px] sm:text-[18px] font-medium leading-[1.3] text-[#0f172a] hover:opacity-75 transition-opacity cursor-pointer break-all text-center"
-                    title="Click to copy email address"
+                    aria-label="Copy email address"
+                    title="Copy email address"
+                    className="group p-1 rounded hover:bg-[#f0ede7] transition-colors cursor-pointer shrink-0"
                   >
-                    <span>{EMAIL}</span>
                     <img
                       src="/assets/icon-copy.svg"
-                      alt="Copy email"
+                      alt=""
                       width={12}
                       height={12}
                       className="size-[12px] shrink-0 transition-transform duration-200 group-hover:scale-110"

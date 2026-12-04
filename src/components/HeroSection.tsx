@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function HeroSection() {
   return (
-    <section className="w-full pt-[28px] pb-[48px] md:py-[84px] lg:py-[96px] px-5 sm:px-6 md:px-10">
-      <div className="w-full max-w-[1074px] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-9 md:gap-12 lg:gap-[120px]">
+    <section className="w-full pt-[24px] pb-[36px] md:pt-[44px] md:pb-[40px] lg:pt-[52px] lg:pb-[48px] px-5 sm:px-6 md:px-10">
+      <div className="w-full max-w-[1074px] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 md:gap-10 lg:gap-[72px] xl:gap-[96px]">
         {/* Left Editorial Intro */}
         <div className="font-editorial text-[26px] sm:text-[30px] lg:text-[28px] leading-[1.28] md:leading-[1.22] tracking-[-0.01em] flex flex-col gap-[10px] shrink-0 max-w-full">
           {/* Line 1 */}
@@ -111,7 +111,7 @@ export default function HeroSection() {
             </a>
 
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/uchechukwu-ken-onwuka-12218b1aa?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
               target="_blank"
               rel="noopener noreferrer"
               className="group bg-black rounded-[10px] p-[1px] pb-[2px] h-[48px] md:h-[42px] w-full md:w-auto md:min-w-[128px] inline-flex transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_18px_-4px_rgba(0,0,0,0.35)] active:translate-y-0 active:scale-[0.98]"

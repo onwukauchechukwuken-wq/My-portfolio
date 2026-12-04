@@ -9,26 +9,31 @@ const navItems = [
     label: "Home",
     href: "/",
     icon: "/assets/icon-home.svg",
+    external: false,
   },
   {
     label: "About",
     href: "/about",
     icon: "/assets/icon-about.svg",
+    external: false,
   },
   {
     label: "Resources",
     href: "/resources",
     icon: "/assets/icon-case-studies.svg",
+    external: false,
   },
   {
     label: "Resume",
-    href: "/resume",
+    href: "https://docs.google.com/document/d/1ofcypyU9xk9cnshQYRKn8mjdQsXvf6ql0kZ3oErnoLk/edit?usp=sharing",
     icon: "/assets/icon-resume.svg",
+    external: true,
   },
   {
     label: "Explorations",
     href: "/explorations",
     icon: "/assets/icon-publications.svg",
+    external: false,
   },
 ];
 
@@ -155,31 +160,48 @@ export default function Navbar() {
           <ul className="flex items-center gap-0">
             {navItems.map((item) => {
               const isActive =
-                item.href === "/"
+                !item.external &&
+                (item.href === "/"
                   ? pathname === "/"
-                  : pathname.startsWith(item.href);
+                  : pathname.startsWith(item.href));
+
+              const linkClass = `group flex items-center gap-[6px] px-[12px] py-[8px] rounded-[8px] text-[15px] lg:text-[16px] leading-normal transition-all duration-200 ${
+                isActive
+                  ? "text-[#0f172a] font-medium bg-[#f0ede7]/80"
+                  : "text-[#0f172a]/85 font-normal hover:text-[#0f172a] hover:bg-[#f0ede7]/60"
+              }`;
+
+              const inner = (
+                <>
+                  <span className="relative shrink-0 size-[16px] inline-flex items-center justify-center transition-transform duration-200 group-hover:-translate-y-[1px]">
+                    <img
+                      src={item.icon}
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="size-[16px] block"
+                    />
+                  </span>
+                  <span className="whitespace-nowrap">{item.label}</span>
+                </>
+              );
 
               return (
                 <li key={item.label} className="shrink-0">
-                  <Link
-                    href={item.href}
-                    className={`group flex items-center gap-[6px] px-[12px] py-[8px] rounded-[8px] text-[15px] lg:text-[16px] leading-normal transition-all duration-200 ${
-                      isActive
-                        ? "text-[#0f172a] font-medium bg-[#f0ede7]/80"
-                        : "text-[#0f172a]/85 font-normal hover:text-[#0f172a] hover:bg-[#f0ede7]/60"
-                    }`}
-                  >
-                    <span className="relative shrink-0 size-[16px] inline-flex items-center justify-center transition-transform duration-200 group-hover:-translate-y-[1px]">
-                      <img
-                        src={item.icon}
-                        alt=""
-                        width={16}
-                        height={16}
-                        className="size-[16px] block"
-                      />
-                    </span>
-                    <span className="whitespace-nowrap">{item.label}</span>
-                  </Link>
+                  {item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      {inner}
+                    </a>
+                  ) : (
+                    <Link href={item.href} className={linkClass}>
+                      {inner}
+                    </Link>
+                  )}
                 </li>
               );
             })}
@@ -249,30 +271,51 @@ export default function Navbar() {
               <ul className="flex flex-col gap-2">
                 {navItems.map((item) => {
                   const isActive =
-                    item.href === "/"
+                    !item.external &&
+                    (item.href === "/"
                       ? pathname === "/"
-                      : pathname.startsWith(item.href);
+                      : pathname.startsWith(item.href));
+
+                  const mobileClass = `flex items-center gap-3 px-4 py-3.5 rounded-[12px] text-[16px] transition-colors ${
+                    isActive
+                      ? "bg-[#f0ede7] text-[#0f172a] font-medium"
+                      : "text-[#57534e] hover:bg-[#f0ede7]/60 hover:text-[#0f172a]"
+                  }`;
+
+                  const inner = (
+                    <>
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width={18}
+                        height={18}
+                        className="size-[18px] shrink-0"
+                      />
+                      <span>{item.label}</span>
+                    </>
+                  );
 
                   return (
                     <li key={item.label}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setDrawerOpen(false)}
-                        className={`flex items-center gap-3 px-4 py-3.5 rounded-[12px] text-[16px] transition-colors ${
-                          isActive
-                            ? "bg-[#f0ede7] text-[#0f172a] font-medium"
-                            : "text-[#57534e] hover:bg-[#f0ede7]/60 hover:text-[#0f172a]"
-                        }`}
-                      >
-                        <img
-                          src={item.icon}
-                          alt=""
-                          width={18}
-                          height={18}
-                          className="size-[18px] shrink-0"
-                        />
-                        <span>{item.label}</span>
-                      </Link>
+                      {item.external ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setDrawerOpen(false)}
+                          className={mobileClass}
+                        >
+                          {inner}
+                        </a>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          onClick={() => setDrawerOpen(false)}
+                          className={mobileClass}
+                        >
+                          {inner}
+                        </Link>
+                      )}
                     </li>
                   );
                 })}
