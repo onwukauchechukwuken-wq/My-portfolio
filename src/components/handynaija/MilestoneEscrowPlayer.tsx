@@ -3,56 +3,82 @@
 import { useEffect, useRef, useState } from "react";
 
 const ESCROW_VIDEO_SRC = "/videos/Milestone%20Escrow%20prototype.mov";
-const SIMULATED_DURATION_SEC = 12;
+const FALLBACK_DURATION_SEC = 15.36;
 
-const escrowSteps = [
+interface EscrowStep {
+  id: number;
+  label: string;
+  startTime: number;
+  description: string;
+}
+
+const escrowSteps: EscrowStep[] = [
   {
     id: 0,
     label: "Funds locked",
+    startTime: 0.0,
     description:
       "Before the artisan leaves for the job, the homeowner locks the agreed fee in escrow—protecting the homeowner's money while guaranteeing the artisan won't waste transport fare across Lagos traffic.",
   },
   {
     id: 1,
     label: "Marked complete",
+    startTime: 6.8,
     description:
-      "Once the repair is finished on-site, the technician marks the milestone complete with verification photos, notifying the homeowner in real time to inspect the work.",
+      "Once the job is finished on-site, the booking status updates to Completed—signaling the homeowner to inspect the work before any payout moves.",
   },
   {
     id: 2,
     label: "One-tap release",
+    startTime: 9.0,
     description:
       "With a single confirmation tap, the homeowner approves the completed repair and releases escrow payout straight to the artisan's wallet with zero friction.",
   },
 ];
 
+function getStepIndexForTime(timeSec: number): number {
+  if (timeSec < 6.8) return 0;
+  if (timeSec < 9.0) return 1;
+  return 2;
+}
+
 export default function MilestoneEscrowPlayer() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [progress, setProgress] = useState(0); // 0 to 100
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(FALLBACK_DURATION_SEC);
   const [videoReady, setVideoReady] = useState(false);
 
-  const activeStepIndex =
-    progress < 33.34 ? 0 : progress < 66.67 ? 1 : 2;
+  const activeStepIndex = getStepIndexForTime(currentTime);
+  const progress =
+    duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
 
   // Smooth 60fps progress sync with real <video> (or simulated fallback if unavailable)
   useEffect(() => {
     if (!isPlaying) return;
 
     let rafId = 0;
-    let lastTime = performance.now();
+    let lastTick = performance.now();
 
     const tick = (now: number) => {
-      const dt = (now - lastTime) / 1000;
-      lastTime = now;
+      const dt = (now - lastTick) / 1000;
+      lastTick = now;
 
       const video = videoRef.current;
-      if (videoReady && video && Number.isFinite(video.duration) && video.duration > 0) {
-        setProgress((video.currentTime / video.duration) * 100);
+      if (
+        videoReady &&
+        video &&
+        Number.isFinite(video.duration) &&
+        video.duration > 0
+      ) {
+        setDuration(video.duration);
+        setCurrentTime(video.currentTime);
       } else if (!videoReady) {
-        setProgress((prev) => {
-          const next = prev + (dt / SIMULATED_DURATION_SEC) * 100;
-          return next >= 100 ? next - 100 : next;
+        setCurrentTime((prev) => {
+          const next = prev + dt;
+          return next >= FALLBACK_DURATION_SEC
+            ? next - FALLBACK_DURATION_SEC
+            : next;
         });
       }
 
@@ -79,46 +105,53 @@ export default function MilestoneEscrowPlayer() {
   };
 
   const handleSelectStep = (stepIndex: number) => {
-    const targetPercent = (stepIndex / escrowSteps.length) * 100;
-    setProgress(targetPercent);
+    const targetTime = escrowSteps[stepIndex]?.startTime ?? 0;
+    setCurrentTime(targetTime);
 
     const video = videoRef.current;
-    if (video && videoReady && Number.isFinite(video.duration) && video.duration > 0) {
-      video.currentTime = (stepIndex / escrowSteps.length) * video.duration;
+    if (video && videoReady) {
+      video.currentTime = targetTime;
+      video.play().catch(() => {});
     }
+    setIsPlaying(true);
   };
 
   const handleProgressBarClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-    setProgress(pct);
-
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const video = videoRef.current;
-    if (video && videoReady && Number.isFinite(video.duration) && video.duration > 0) {
-      video.currentTime = (pct / 100) * video.duration;
+    const totalDuration =
+      video && videoReady && Number.isFinite(video.duration) && video.duration > 0
+        ? video.duration
+        : duration;
+    const targetTime = ratio * totalDuration;
+
+    setCurrentTime(targetTime);
+    if (video && videoReady) {
+      video.currentTime = targetTime;
     }
   };
 
   return (
     <div className="bg-[#f0ede7] border border-[rgba(120,119,116,0.4)] rounded-[24px] p-[20px] sm:p-[28px] flex flex-col items-center gap-[28px] w-full">
       {/* iPhone Mockup Stage */}
-      <div className="relative w-[220px] sm:w-[244px] h-[464px] sm:h-[514px] rounded-[36px] sm:rounded-[40px] bg-[#161618] p-[7px] sm:p-[8px] shadow-[0_24px_48px_-20px_rgba(15,23,42,0.3)] ring-1 ring-black/15 shrink-0">
+      <div className="relative w-[224px] sm:w-[248px] h-[472px] sm:h-[522px] rounded-[44px] bg-[#161618] p-[8px] shadow-[0_24px_48px_-20px_rgba(15,23,42,0.3)] ring-1 ring-black/15 shrink-0">
         {/* Dynamic Island */}
         <div
           aria-hidden="true"
           className="absolute top-[15px] left-1/2 -translate-x-1/2 w-[72px] h-[20px] rounded-full bg-black z-20"
         />
 
-        {/* Phone Screen */}
-        <div className="relative size-full rounded-[32px] overflow-hidden bg-white">
+        {/* Phone Screen (concentric 36px inner radius, dark base to prevent edge gaps) */}
+        <div className="relative size-full rounded-[36px] overflow-hidden bg-black">
           {/* Poster Fallback */}
           <img
             src="/assets/handynaija/escrow-poster.png"
             alt="HandyNaija Milestone Escrow screen"
-            className="absolute inset-0 size-full object-cover"
+            className="absolute inset-0 size-full object-cover rounded-[36px]"
           />
 
-          {/* Looping Video (drop file at public/videos/escrow-loop.mp4) */}
+          {/* Looping Video (15.36s Milestone Escrow prototype) */}
           <video
             ref={videoRef}
             src={ESCROW_VIDEO_SRC}
@@ -127,15 +160,33 @@ export default function MilestoneEscrowPlayer() {
             loop
             muted
             playsInline
-            onLoadedData={() => setVideoReady(true)}
+            onLoadedMetadata={(e) => {
+              const v = e.currentTarget;
+              if (Number.isFinite(v.duration) && v.duration > 0) {
+                setDuration(v.duration);
+              }
+            }}
+            onLoadedData={(e) => {
+              const v = e.currentTarget;
+              if (Number.isFinite(v.duration) && v.duration > 0) {
+                setDuration(v.duration);
+              }
+              setVideoReady(true);
+            }}
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
             onError={() => setVideoReady(false)}
             onTimeUpdate={(e) => {
               const v = e.currentTarget;
-              if (v.duration > 0) {
-                setProgress((v.currentTime / v.duration) * 100);
+              if (Number.isFinite(v.duration) && v.duration > 0) {
+                setDuration(v.duration);
+                setCurrentTime(v.currentTime);
               }
             }}
-            className={`absolute inset-0 size-full object-cover transition-opacity duration-300 ${
+            onSeeked={(e) => {
+              setCurrentTime(e.currentTarget.currentTime);
+            }}
+            className={`absolute inset-0 size-full object-cover rounded-[36px] transition-opacity duration-300 ${
               videoReady ? "opacity-100" : "opacity-0 pointer-events-none"
             }`}
           />
@@ -150,7 +201,7 @@ export default function MilestoneEscrowPlayer() {
             type="button"
             onClick={handleTogglePlay}
             aria-label={isPlaying ? "Pause escrow preview" : "Play escrow preview"}
-            className="bg-gradient-to-b from-black to-[#444444] border border-[#646464] rounded-full size-[32px] flex items-center justify-center shrink-0 text-white hover:brightness-110 transition-all cursor-pointer"
+            className="bg-neutral-900 border border-neutral-700 rounded-full size-[32px] flex items-center justify-center shrink-0 text-white hover:bg-neutral-800 transition-colors cursor-pointer"
           >
             {isPlaying ? (
               <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor">
@@ -174,14 +225,14 @@ export default function MilestoneEscrowPlayer() {
                 onClick={() => handleSelectStep(idx)}
                 className={`inline-flex items-center gap-[6px] px-[12px] py-[5px] rounded-full text-[14px] leading-[1.4] transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-gradient-to-b from-black to-[#444444] border border-[#646464] text-white shadow-xs"
+                    ? "bg-neutral-900 border border-neutral-800 text-white shadow-xs"
                     : "bg-transparent border border-transparent text-[#57534e] hover:bg-[#e5e1d8]/80 hover:text-[#0f172a]"
                 }`}
               >
                 <span
                   className={`size-[16px] rounded-full inline-flex items-center justify-center text-[10px] font-semibold ${
                     isActive
-                      ? "bg-white text-[#0f172a]"
+                      ? "bg-white text-neutral-900"
                       : "bg-[#78716c]/20 text-[#57534e]"
                   }`}
                 >
@@ -203,11 +254,9 @@ export default function MilestoneEscrowPlayer() {
           className="w-full h-[4px] bg-[#fbf9f5] rounded-full overflow-hidden cursor-pointer"
         >
           <div
-            className="h-full rounded-full transition-[width] duration-100 ease-linear"
+            className="h-full rounded-full bg-neutral-900"
             style={{
               width: `${progress}%`,
-              backgroundImage:
-                "linear-gradient(270deg, rgb(0, 0, 0) 0%, rgb(68, 68, 68) 100%)",
             }}
           />
         </div>
