@@ -1,43 +1,7 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 
 export default function ProjectsSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const elements = projects
-      .map((p) => document.getElementById(`project-${p.slug}`))
-      .filter(Boolean) as HTMLElement[];
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = elements.indexOf(entry.target as HTMLElement);
-            if (idx !== -1) setActiveIndex(idx);
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: 0.1 }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const scrollToProject = (slug: string, idx: number) => {
-    setActiveIndex(idx);
-    const el = document.getElementById(`project-${slug}`);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  };
-
   return (
     <section
       id="work"
@@ -63,9 +27,8 @@ export default function ProjectsSection() {
         </h2>
       </div>
 
-      {/* Projects Stack + Vertical Indicator */}
-      <div className="max-w-[1162px] mx-auto flex items-start justify-center xl:justify-between gap-[48px] xl:gap-[80px]">
-        <div className="w-full max-w-[1074px] flex flex-col gap-[72px] md:gap-[96px] lg:gap-[128px]">
+      {/* Centered Projects Stack */}
+      <div className="max-w-[1074px] mx-auto flex flex-col gap-[72px] md:gap-[96px] lg:gap-[128px]">
           {projects.map((project) => (
             <article
               key={project.slug}
@@ -209,30 +172,6 @@ export default function ProjectsSection() {
               </Link>
             </article>
           ))}
-        </div>
-
-        {/* Right Sticky Vertical Progress Indicator */}
-        <aside
-          aria-label="Case study progress"
-          className="hidden xl:flex flex-col gap-[5px] items-center sticky top-[160px] shrink-0 w-[8px]"
-        >
-          {projects.map((project, idx) => {
-            const isActive = activeIndex === idx;
-            return (
-              <button
-                key={project.slug}
-                type="button"
-                onClick={() => scrollToProject(project.slug, idx)}
-                aria-label={`Jump to ${project.name}`}
-                className={`w-[8px] rounded-[16px] transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? "h-[40px] bg-[#787774]"
-                    : "h-[8px] bg-[#f0ede7] hover:bg-[#787774]/50"
-                }`}
-              />
-            );
-          })}
-        </aside>
       </div>
     </section>
   );
