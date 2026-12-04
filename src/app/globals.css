@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #faf9f5;
+  --bg-card: #f0ede7;
+  --fg-primary: #0f172a;
+  --fg-heading: #222227;
+  --fg-secondary: #57534e;
+  --fg-tertiary: #78716c;
+  --stroke-card: rgba(120, 119, 116, 0.4);
+  --stroke-subtle: rgba(120, 119, 116, 0.16);
+}
+
+@theme inline {
+  --font-editorial: var(--font-eighties-comeback), Georgia, serif;
+  --font-sans: var(--font-lato), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-geist: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, var(--font-lato), sans-serif;
+}
+
+html {
+  background-color: var(--bg-page);
+  color: var(--fg-primary);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--fg-primary);
+  font-family: var(--font-lato), -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: var(--font-eighties-comeback), Georgia, serif;
+}
+
+.font-geist {
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-rounded {
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, var(--font-lato), sans-serif;
+}
+
+/* Hide scrollbar for clean horizontal hero carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+@keyframes icon-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-icon-float {
+  animation: icon-float 2.4s ease-in-out var(--float-delay, 0s) infinite;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0.6;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-transition-enter {
+  animation: page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-icon-float,
+  .animate-gentle-float,
+  .page-transition-enter {
+    animation: none;
+  }
+}
