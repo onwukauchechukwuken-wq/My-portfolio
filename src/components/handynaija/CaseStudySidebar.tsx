@@ -52,7 +52,7 @@ export default function CaseStudySidebar() {
   return (
     <aside
       aria-label="Case Study Contents"
-      className="hidden xl:flex flex-col gap-[6px] sticky top-[110px] w-[148px] shrink-0 self-start"
+      className="hidden xl:flex flex-col gap-[6px] sticky top-[110px] w-[160px] shrink-0 self-start"
     >
       {tocItems.map((item) => {
         const isActive = activeId === item.id;

@@ -5,6 +5,7 @@ import SelectProShowcase from "@/components/handynaija/SelectProShowcase";
 import MilestoneEscrowPlayer from "@/components/handynaija/MilestoneEscrowPlayer";
 import CoreFlowsSwitcher from "@/components/handynaija/CoreFlowsSwitcher";
 import BrandGuidelinesCarousel from "@/components/handynaija/BrandGuidelinesCarousel";
+import MoreCaseStudies from "@/components/MoreCaseStudies";
 
 export const metadata: Metadata = {
   title: "HandyNaija Case Study",
@@ -70,7 +71,7 @@ const shippedPoints = [
 
 export default function HandyNaijaCaseStudyPage() {
   return (
-    <div className="w-full pt-[56px] md:pt-[76px] pb-[40px]">
+    <div className="w-full pt-[44px] md:pt-[64px] pb-[48px]">
       <div className="max-w-[1420px] mx-auto px-6 md:px-10 flex items-start justify-center gap-[44px] xl:gap-[88px] 2xl:gap-[112px]">
         {/* Left Sticky Table of Contents */}
         <CaseStudySidebar />
@@ -79,16 +80,24 @@ export default function HandyNaijaCaseStudyPage() {
         <div className="w-full max-w-[1000px] flex flex-col gap-[88px] md:gap-[112px]">
           {/* 1. Overview / Hero */}
           <section id="overview" className="scroll-mt-[110px] flex flex-col gap-[32px]">
-            <div className="flex flex-col gap-[18px] max-w-[882px]">
-              <div className="flex flex-col gap-[10px]">
-                <h1 className="font-editorial text-[36px] sm:text-[42px] leading-[1.2] text-[#0f172a] font-medium">
+            <Link
+              href="/#work"
+              className="inline-flex items-center gap-[6px] text-[14px] text-[#57534e] hover:text-[#0f172a] transition-colors w-fit"
+            >
+              <span aria-hidden="true">←</span>
+              <span>Back to Work</span>
+            </Link>
+
+            <div className="flex flex-col gap-[16px] max-w-[840px]">
+              <div className="flex flex-col gap-[8px]">
+                <h1 className="font-editorial text-[38px] sm:text-[46px] leading-[1.15] text-[#0f172a] font-medium">
                   HandyNaija
                 </h1>
-                <p className="text-[16px] leading-[1.5] text-[#57534e]">
+                <p className="text-[17px] leading-[1.5] text-[#57534e]">
                   Turning informal artisan hiring into a trusted escrow workflow
                 </p>
               </div>
-              <p className="text-[16px] leading-[1.55] text-[#57534e]">
+              <p className="text-[16px] leading-[1.6] text-[#57534e]">
                 Hiring a home technician in Lagos usually relies on unverified
                 referrals, vague pricing, and risky cash deposits. I designed
                 HandyNaija from the ground up—creating the customer and artisan
@@ -99,33 +108,29 @@ export default function HandyNaijaCaseStudyPage() {
             </div>
 
             {/* Metadata Table */}
-            <div className="w-full flex flex-col">
-              <div className="border-t border-[#e7e5e4] py-[22px] flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-[100px]">
-                <span className="text-[14px] text-[#78716c] w-[60px] shrink-0">
-                  Role
-                </span>
-                <span className="text-[16px] text-[#0f172a] leading-[1.4]">
+            <div className="w-full flex flex-col border-b border-[#e7e5e4]">
+              <div className="border-t border-[#e7e5e4] py-[20px] grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-8 items-center">
+                <span className="text-[14px] text-[#78716c]">Role</span>
+                <span className="text-[15px] sm:text-[16px] text-[#0f172a] leading-[1.45]">
                   Senior Product Designer (contract) · Product direction ·
                   Design system · AI experience
                 </span>
               </div>
 
-              <div className="border-t border-[#e7e5e4] py-[22px] flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-[100px]">
-                <span className="text-[14px] text-[#78716c] w-[60px] shrink-0">
-                  Team
-                </span>
-                <div className="flex flex-wrap items-center gap-6 sm:gap-[40px]">
+              <div className="border-t border-[#e7e5e4] py-[20px] grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-3 sm:gap-8 items-center">
+                <span className="text-[14px] text-[#78716c]">Team</span>
+                <div className="flex flex-wrap items-center gap-x-[36px] gap-y-[14px]">
                   <div className="flex items-center gap-[10px]">
                     <img
                       src="/assets/about/portrait-uche.jpg"
                       alt="Uche Onwuka"
-                      className="size-[32px] rounded-full object-cover object-top shrink-0"
+                      className="size-[34px] rounded-full object-cover object-top shrink-0 border border-black/10"
                     />
                     <div className="flex flex-col leading-[1.3]">
                       <span className="text-[14px] font-medium text-[#0f172a]">
                         Uche Onwuka
                       </span>
-                      <span className="text-[12px] text-[#57534e]">
+                      <span className="text-[12px] text-[#78716c]">
                         Product Designer
                       </span>
                     </div>
@@ -134,13 +139,13 @@ export default function HandyNaijaCaseStudyPage() {
                     <img
                       src="/assets/handynaija/avatar-mine.jpg"
                       alt="Mine Okah"
-                      className="size-[32px] rounded-full object-cover shrink-0"
+                      className="size-[34px] rounded-full object-cover shrink-0 border border-black/10"
                     />
                     <div className="flex flex-col leading-[1.3]">
                       <span className="text-[14px] font-medium text-[#0f172a]">
                         Mine Okah
                       </span>
-                      <span className="text-[12px] text-[#57534e]">
+                      <span className="text-[12px] text-[#78716c]">
                         Engineering
                       </span>
                     </div>
@@ -148,11 +153,9 @@ export default function HandyNaijaCaseStudyPage() {
                 </div>
               </div>
 
-              <div className="border-t border-[#e7e5e4] py-[22px] flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-[100px]">
-                <span className="text-[14px] text-[#78716c] w-[60px] shrink-0">
-                  Timeline
-                </span>
-                <span className="text-[16px] text-[#0f172a]">
+              <div className="border-t border-[#e7e5e4] py-[20px] grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-8 items-center">
+                <span className="text-[14px] text-[#78716c]">Timeline</span>
+                <span className="text-[15px] sm:text-[16px] text-[#0f172a]">
                   June 2026 - Present
                 </span>
               </div>
@@ -560,79 +563,9 @@ export default function HandyNaijaCaseStudyPage() {
             </ul>
           </section>
 
-          {/* 12. Check out more work */}
-          <section className="flex flex-col items-center gap-[36px] pt-[12px]">
-            <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium text-center">
-              Check out more work
-            </h2>
-
-            <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
-              {/* HeckerPeople */}
-              <Link
-                href="/case-studies/heckerpeople"
-                className="group bg-[#f0ede7] border border-[rgba(120,119,116,0.4)] rounded-[24px] p-[24px] h-[380px] flex flex-col gap-[18px] transition-all duration-300 hover:border-[#787774]/75 hover:shadow-[0_18px_36px_-18px_rgba(15,23,42,0.16)]"
-              >
-                <div className="flex flex-col gap-[4px]">
-                  <div className="flex items-center gap-[10px]">
-                    <img
-                      src="/assets/Heckerpeople%20Logo.png"
-                      alt="HeckerPeople logo"
-                      className="size-[26px] rounded-[6px] object-contain"
-                    />
-                    <span className="font-editorial text-[22px] leading-[1.3] text-[#0f172a]">
-                      HeckerPeople
-                    </span>
-                  </div>
-                  <p className="text-[15px] text-[#78716c]">
-                    Streamlining HR operations at scale
-                  </p>
-                </div>
-                <div className="flex-1 rounded-[16px] overflow-hidden bg-white relative">
-                  <img
-                    src="/assets/project-heckerpeople-fg.jpg"
-                    alt="HeckerPeople preview"
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-              </Link>
-
-              {/* Rentimo */}
-              <Link
-                href="/case-studies/rentimo"
-                className="group bg-[#f0ede7] border border-[rgba(120,119,116,0.4)] rounded-[24px] p-[24px] h-[380px] flex flex-col gap-[18px] transition-all duration-300 hover:border-[#787774]/75 hover:shadow-[0_18px_36px_-18px_rgba(15,23,42,0.16)]"
-              >
-                <div className="flex flex-col gap-[4px]">
-                  <div className="flex items-center gap-[10px]">
-                    <div className="relative size-[26px] rounded-[6px] overflow-hidden shrink-0">
-                      <img
-                        src="/assets/logo-rentimo.png"
-                        alt="Rentimo logo"
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute h-[114.15%] w-[214.15%] left-[-57.13%] top-[-6.45%] max-w-none"
-                      />
-                    </div>
-                    <span className="font-editorial text-[22px] leading-[1.3] text-[#0f172a]">
-                      Rentimo
-                    </span>
-                  </div>
-                  <p className="text-[15px] text-[#78716c]">
-                    Simplifying property management and tenant workflows
-                  </p>
-                </div>
-                <div className="flex-1 rounded-[16px] overflow-hidden bg-white relative">
-                  <img
-                    src="/assets/project-rentimo.jpg"
-                    alt="Rentimo preview"
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-              </Link>
-            </div>
+          {/* 12. More Case Studies */}
+          <section className="w-full pt-[12px]">
+            <MoreCaseStudies currentSlug="handynaija" />
           </section>
         </div>
       </div>

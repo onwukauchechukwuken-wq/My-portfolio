@@ -13,11 +13,11 @@ interface CoreFlowItem {
 const coreFlows: CoreFlowItem[] = [
   {
     id: 1,
-    title: "Booking a Service",
+    title: "Booking & Escrow Checkout",
     description:
-      "Homeowners pick a vetted pro, schedule an arrival window, attach site photos, and lock a deductible inspection deposit in escrow via card.",
+      "Homeowners pick a vetted pro, schedule an arrival window, attach site photos, and lock a deductible inspection deposit in escrow via wallet, card, or bank transfer.",
     videoSrc: "/videos/flow-1.mp4",
-    posterSrc: "/assets/Select%20Pro%20Img.png",
+    posterSrc: "/assets/handynaija/poster-flow-1.png",
   },
   {
     id: 2,
@@ -25,31 +25,23 @@ const coreFlows: CoreFlowItem[] = [
     description:
       "Categories surface verified technicians ranked by proximity, completed jobs, and transparent starting rates so users compare credentials at a glance.",
     videoSrc: "/videos/flow-2.mp4",
-    posterSrc: "/assets/Select%20Pro%20Img.png",
+    posterSrc: "/assets/handynaija/poster-flow-2.png",
   },
   {
     id: 3,
-    title: "Dual-Rail Escrow Checkout",
-    description:
-      "Homeowners lock their service fee in escrow via card or instant bank transfer, protecting their money while guaranteeing the artisan's trip.",
-    videoSrc: "/videos/flow-3.mp4",
-    posterSrc: "/assets/handynaija/escrow-poster.png",
-  },
-  {
-    id: 4,
     title: "Live Tracking & Fund Release",
     description:
       "Both sides track active job milestones in real time until the homeowner taps a single button to release payout upon completion.",
-    videoSrc: "/videos/flow-4.mp4",
-    posterSrc: "/assets/handynaija/escrow-poster.png",
+    videoSrc: "/videos/flow-3.mp4",
+    posterSrc: "/assets/handynaija/poster-flow-3.png",
   },
   {
-    id: 5,
+    id: 4,
     title: "Post-Job Review Loop",
     description:
       "Completed bookings prompt immediate ratings on workmanship and punctuality, feeding verified reviews back into artisan profiles for future clients.",
-    videoSrc: "/videos/flow-5.mp4",
-    posterSrc: "/assets/Select%20Pro%20Img.png",
+    videoSrc: "/videos/flow-4.mp4",
+    posterSrc: "/assets/handynaija/poster-flow-4.png",
   },
 ];
 

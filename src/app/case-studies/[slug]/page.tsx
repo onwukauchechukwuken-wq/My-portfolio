@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
+import MoreCaseStudies from "@/components/MoreCaseStudies";
 
 export function generateStaticParams() {
   return projects
-    .filter((p) => p.slug !== "handynaija")
+    .filter((p) => p.slug !== "handynaija" && p.slug !== "heckerpeople")
     .map((p) => ({ slug: p.slug }));
 }
 
@@ -82,6 +83,10 @@ export default async function CaseStudyDetailPage({
           alt={`${project.name} case study showcase`}
           className="size-full object-cover"
         />
+      </div>
+
+      <div className="mt-20">
+        <MoreCaseStudies currentSlug={project.slug} />
       </div>
     </div>
   );

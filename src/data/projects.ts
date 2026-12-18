@@ -8,9 +8,12 @@ export interface ProjectItem {
   scope: string;
   logoType: "svg" | "rentimo-crop";
   logoSrc: string;
-  visualType: "single" | "heckerpeople-layered";
+  visualType: "single" | "heckerpeople-layered" | "fan-stack" | "video";
   imageSrc: string;
   imageBgSrc?: string;
+  videoSrc?: string;
+  fanImages?: [string, string, string];
+  fanBackdropSrc?: string;
   minHeightClass: string;
 }
 
@@ -26,8 +29,9 @@ export const projects: ProjectItem[] = [
     scope: "Product Design, Brand Identity, Prototyping",
     logoType: "svg",
     logoSrc: "/assets/handyNaija%20Logo.png",
-    visualType: "single",
+    visualType: "video",
     imageSrc: "/assets/project-handynaija.jpg",
+    videoSrc: "/videos/handynaija-card.mp4",
     minHeightClass: "lg:h-[433px]",
   },
   {
@@ -41,9 +45,9 @@ export const projects: ProjectItem[] = [
     scope: "Enterprise UX, Design Systems, Prototyping",
     logoType: "svg",
     logoSrc: "/assets/Heckerpeople%20Logo.png",
-    visualType: "heckerpeople-layered",
-    imageBgSrc: "/assets/project-heckerpeople-bg.jpg",
+    visualType: "video",
     imageSrc: "/assets/project-heckerpeople-fg.jpg",
+    videoSrc: "/videos/heckerpeople-card.mp4",
     minHeightClass: "lg:h-[433px]",
   },
   {
@@ -57,8 +61,14 @@ export const projects: ProjectItem[] = [
     scope: "UI/UX Design, User Flows, Prototyping",
     logoType: "rentimo-crop",
     logoSrc: "/assets/logo-rentimo.png",
-    visualType: "single",
+    visualType: "fan-stack",
     imageSrc: "/assets/project-rentimo.jpg",
+    fanBackdropSrc: "/assets/project-rentimo.jpg",
+    fanImages: [
+      "/assets/cards/rentimo-1.jpg",
+      "/assets/cards/rentimo-2.jpg",
+      "/assets/cards/rentimo-3.jpg",
+    ],
     minHeightClass: "lg:h-[457px]",
   },
 ];

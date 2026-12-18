@@ -33,7 +33,7 @@ export default function ProjectsSection() {
             <article
               key={project.slug}
               id={`project-${project.slug}`}
-              className="group/card flex flex-col lg:flex-row items-stretch gap-7 md:gap-10 lg:gap-[68px]"
+              className="flex flex-col lg:flex-row items-stretch gap-7 md:gap-10 lg:gap-[68px]"
             >
               {/* Left Details Column */}
               <div className="w-full lg:w-[420.6px] shrink-0 flex flex-col justify-between gap-[28px] md:gap-[36px] lg:gap-[44px] py-1">
@@ -135,31 +135,72 @@ export default function ProjectsSection() {
               </div>
 
               {/* Right Visual Card */}
-              <Link
-                href={`/case-studies/${project.slug}`}
-                aria-label={`View ${project.name} case study`}
-                className={`relative flex-1 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto ${project.minHeightClass} rounded-[16px] overflow-hidden bg-[#f0ede7] block transition-all duration-300 ease-out group-hover/card:shadow-[0_22px_45px_-18px_rgba(15,23,42,0.18)]`}
-              >
-                {project.visualType === "single" ? (
-                  <img
-                    src={project.imageSrc}
-                    alt={`${project.name} showcase`}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 size-full object-cover rounded-[16px] transition-transform duration-500 ease-out group-hover/card:scale-[1.03]"
+              {project.visualType === "video" && project.videoSrc ? (
+                <div
+                  className={`relative flex-1 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto ${project.minHeightClass} rounded-[16px] overflow-hidden bg-[#f0ede7] border border-[rgba(120,119,116,0.22)]`}
+                >
+                  <video
+                    src={project.videoSrc}
+                    poster={project.imageSrc}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="absolute inset-0 size-full object-cover rounded-[16px]"
                   />
-                ) : (
-                  <div className="absolute inset-0 rounded-[16px] overflow-hidden transition-transform duration-500 ease-out group-hover/card:scale-[1.03]">
-                    {project.imageBgSrc && (
-                      <img
-                        src={project.imageBgSrc}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute h-[91.36%] left-[-20.09%] top-[8.64%] w-[138.4%] max-w-none"
-                      />
-                    )}
+                </div>
+              ) : project.visualType === "fan-stack" && project.fanImages ? (
+                <div
+                  className={`triptych-card flex-1 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto ${project.minHeightClass} rounded-[16px] border border-[rgba(120,119,116,0.22)]`}
+                >
+                  {/* 3 Upright Soft-Bezel Phones Anchored to Bottom Edge */}
+                  <div className="absolute inset-0 flex items-end justify-center px-[5%] sm:px-[7%]">
+                    {/* Left Flanking Phone */}
+                    <div className="triptych-phone triptych-phone-left relative z-10 w-[33%] h-[82%] -mr-[5%] translate-y-[6px] rounded-t-[22px] sm:rounded-t-[26px] bg-gradient-to-b from-white/95 to-white/75 p-[4px] sm:p-[5px] pb-0 ring-1 ring-black/[0.08] shadow-[0_14px_30px_-10px_rgba(15,23,42,0.16)]">
+                      <div className="size-full rounded-t-[18px] sm:rounded-t-[21px] overflow-hidden bg-white">
+                        <img
+                          src={project.fanImages[0]}
+                          alt={`${project.name} screen 1`}
+                          loading="lazy"
+                          decoding="async"
+                          className="size-full object-cover object-top block select-none"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Center Foreground Phone */}
+                    <div className="triptych-phone triptych-phone-center relative z-20 w-[36%] h-[91%] translate-y-[6px] rounded-t-[24px] sm:rounded-t-[28px] bg-gradient-to-b from-white to-white/85 p-[5px] sm:p-[6px] pb-0 ring-1 ring-black/[0.09] shadow-[0_22px_44px_-12px_rgba(15,23,42,0.24),0_4px_12px_-2px_rgba(15,23,42,0.08)]">
+                      <div className="size-full rounded-t-[19px] sm:rounded-t-[22px] overflow-hidden bg-white">
+                        <img
+                          src={project.fanImages[1]}
+                          alt={`${project.name} screen 2`}
+                          loading="lazy"
+                          decoding="async"
+                          className="size-full object-cover object-top block select-none"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Right Flanking Phone */}
+                    <div className="triptych-phone triptych-phone-right relative z-10 w-[33%] h-[82%] -ml-[5%] translate-y-[6px] rounded-t-[22px] sm:rounded-t-[26px] bg-gradient-to-b from-white/95 to-white/75 p-[4px] sm:p-[5px] pb-0 ring-1 ring-black/[0.08] shadow-[0_14px_30px_-10px_rgba(15,23,42,0.16)]">
+                      <div className="size-full rounded-t-[18px] sm:rounded-t-[21px] overflow-hidden bg-white">
+                        <img
+                          src={project.fanImages[2]}
+                          alt={`${project.name} screen 3`}
+                          loading="lazy"
+                          decoding="async"
+                          className="size-full object-cover object-top block select-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div
+                  className={`relative flex-1 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto ${project.minHeightClass} rounded-[16px] overflow-hidden bg-[#f0ede7]`}
+                >
+                  {project.visualType === "single" ? (
                     <img
                       src={project.imageSrc}
                       alt={`${project.name} showcase`}
@@ -167,9 +208,29 @@ export default function ProjectsSection() {
                       decoding="async"
                       className="absolute inset-0 size-full object-cover rounded-[16px]"
                     />
-                  </div>
-                )}
-              </Link>
+                  ) : (
+                    <div className="absolute inset-0 rounded-[16px] overflow-hidden">
+                      {project.imageBgSrc && (
+                        <img
+                          src={project.imageBgSrc}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          decoding="async"
+                          className="absolute h-[91.36%] left-[-20.09%] top-[8.64%] w-[138.4%] max-w-none"
+                        />
+                      )}
+                      <img
+                        src={project.imageSrc}
+                        alt={`${project.name} showcase`}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 size-full object-cover rounded-[16px]"
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
             </article>
           ))}
       </div>

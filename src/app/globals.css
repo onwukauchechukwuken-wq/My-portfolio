@@ -140,11 +140,63 @@ body {
   animation: scroll-hint-wave 0.78s ease-in-out calc(var(--char-i, 0) * 0.028s) 1;
 }
 
+/* 3-phone upright triptych showcase card (Charles Honig Transit Stats-inspired) */
+.triptych-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(180deg, #edeae3 0%, #f4f2ec 55%, #eae7df 100%);
+  transition:
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.triptych-phone {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.triptych-phone-left {
+  transform: translate3d(0, 0, 0);
+}
+
+.triptych-phone-center {
+  transform: translate3d(0, 0, 0);
+}
+
+.triptych-phone-right {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (hover: hover) {
+  .triptych-card:hover {
+    border-color: rgba(120, 119, 116, 0.38);
+    box-shadow: 0 20px 40px -24px rgba(15, 23, 42, 0.18);
+  }
+
+  .triptych-card:hover .triptych-phone-left {
+    transform: translate3d(-8px, -4px, 0);
+  }
+
+  .triptych-card:hover .triptych-phone-center {
+    transform: translate3d(0, -10px, 0);
+  }
+
+  .triptych-card:hover .triptych-phone-right {
+    transform: translate3d(8px, -4px, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-icon-float,
   .animate-gentle-float,
   .page-transition-enter,
   .scroll-hint-char {
     animation: none;
+  }
+
+  .triptych-card,
+  .triptych-phone {
+    transition: none;
   }
 }
