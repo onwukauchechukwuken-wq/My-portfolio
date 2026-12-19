@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import HeckerPeopleSidebar from "@/components/heckerpeople/HeckerPeopleSidebar";
+import CaseStudyContents from "@/components/CaseStudyContents";
 import DashboardHotspots from "@/components/heckerpeople/DashboardHotspots";
 import LifecycleStepper from "@/components/heckerpeople/LifecycleStepper";
 import AdminEmployeeCompare from "@/components/heckerpeople/AdminEmployeeCompare";
 import AttendanceExplorer from "@/components/heckerpeople/AttendanceExplorer";
-import { HeckerPeopleBrandCarousel } from "@/components/heckerpeople/PayrollAndSystemShowcase";
+// import { HeckerPeopleBrandCarousel } from "@/components/heckerpeople/PayrollAndSystemShowcase";
 import DesktopChapterVideoPlayer from "@/components/heckerpeople/DesktopChapterVideoPlayer";
 import MoreCaseStudies from "@/components/MoreCaseStudies";
 
@@ -62,49 +62,63 @@ const learnings = [
   "Design systems pay off fastest in enterprise tables and states. Standardizing approval badges, payment statuses, datepickers, arrow steppers, and swappable menus across 100+ screens let our three-person design team move quickly without visual drift.",
 ];
 
+const heckerPeopleToc = [
+  { id: "overview", label: "Overview" },
+  { id: "at-a-glance", label: "At a Glance" },
+  { id: "one-screen", label: "One Screen to Start" },
+  { id: "the-problem", label: "The Problem" },
+  { id: "lifecycle", label: "The HR Lifecycle" },
+  { id: "admin-vs-employee", label: "Admin vs. Employee" },
+  { id: "attendance", label: "Attendance & Leave" },
+  { id: "approvals", label: "Conflicting Requests" },
+  { id: "payroll", label: "Bulk Payroll" },
+  { id: "kpi-evaluation", label: "Company Appraisal" },
+  { id: "what-i-learned", label: "What I Learned" },
+];
+
 export default function HeckerPeopleCaseStudyPage() {
   return (
-    <div className="w-full pt-[44px] md:pt-[64px] pb-[48px]">
-      <div className="max-w-[1420px] mx-auto px-6 md:px-10 flex items-start justify-center gap-[44px] xl:gap-[88px] 2xl:gap-[112px]">
-        {/* Sticky Left Sidebar TOC */}
-        <HeckerPeopleSidebar />
+    <div className="w-full pt-[44px] md:pt-[64px] pb-[72px]">
+      {/* Auto-hidden MasteryHive-style floating Contents rail */}
+      <CaseStudyContents items={heckerPeopleToc} />
 
-        {/* Main 1000px Editorial Content Column */}
-        <div className="w-full max-w-[1000px] flex flex-col gap-[88px] md:gap-[112px]">
+      {/* Centered Editorial Case Study Container (680px prose + 980px visual stages) */}
+      <article className="max-w-[980px] mx-auto px-5 sm:px-8 flex flex-col gap-[88px] md:gap-[112px]">
           {/* 1. Overview / Hero */}
-          <section id="overview" className="scroll-mt-[110px] flex flex-col gap-[32px]">
-            <Link
-              href="/#work"
-              className="inline-flex items-center gap-[6px] text-[14px] text-[#57534e] hover:text-[#0f172a] transition-colors w-fit"
-            >
-              <span aria-hidden="true">←</span>
-              <span>Back to Work</span>
-            </Link>
+          <section id="overview" className="scroll-mt-[110px] flex flex-col gap-[36px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[28px]">
+              <Link
+                href="/#work"
+                className="inline-flex items-center gap-[6px] text-[14px] text-[#57534e] hover:text-[#0f172a] transition-colors w-fit"
+              >
+                <span aria-hidden="true">←</span>
+                <span>Back to Work</span>
+              </Link>
 
-            <div className="flex flex-col gap-[16px] max-w-[840px]">
-              <div className="flex flex-col gap-[8px]">
-                <h1 className="font-editorial text-[38px] sm:text-[46px] leading-[1.15] text-[#0f172a] font-medium">
-                  HeckerPeople
-                </h1>
-                <p className="text-[17px] leading-[1.5] text-[#57534e]">
-                  Unifying enterprise HR, biometric attendance, and payroll into one
-                  self-serve platform
+              <div className="flex flex-col gap-[16px]">
+                <div className="flex flex-col gap-[8px]">
+                  <h1 className="font-editorial text-[38px] sm:text-[46px] leading-[1.15] text-[#0f172a] font-medium">
+                    HeckerPeople
+                  </h1>
+                  <p className="text-[17px] leading-[1.5] text-[#57534e]">
+                    Unifying enterprise HR, biometric attendance, and payroll into one
+                    self-serve platform
+                  </p>
+                </div>
+
+                <p className="text-[16px] leading-[1.65] text-[#57534e]">
+                  Growing companies often run attendance, leave approvals,
+                  appraisals, and payroll across disconnected tools. At
+                  Heckerbella Ltd., I collaborated with Turi and Runo Eigbe to
+                  design HeckerPeople—a dual-experience HRMS connecting HR
+                  administrators and everyday employees in one clear, self-serve
+                  system.
                 </p>
               </div>
 
-              <p className="text-[16px] leading-[1.6] text-[#57534e]">
-                Growing companies often run attendance, leave approvals,
-                appraisals, and payroll across disconnected tools. At
-                Heckerbella Ltd., I collaborated with Turi and Runo Eigbe to
-                design HeckerPeople—a dual-experience HRMS connecting HR
-                administrators and everyday employees in one clear, self-serve
-                system.
-              </p>
-            </div>
-
-            {/* Metadata Rows (Aligned with HandyNaija) */}
-            <div className="w-full flex flex-col border-b border-[#e7e5e4]">
-              <div className="border-t border-[#e7e5e4] py-[20px] grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-8 items-center">
+              {/* Metadata Rows (Centered 680px prose column) */}
+              <div className="w-full flex flex-col">
+              <div className="py-[20px] grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-8 items-center">
                 <span className="text-[14px] text-[#78716c]">Role</span>
                 <span className="text-[15px] sm:text-[16px] text-[#0f172a] leading-[1.45]">
                   Product Designer · Enterprise UX · Design Systems · Prototyping
@@ -164,9 +178,10 @@ export default function HeckerPeopleCaseStudyPage() {
                   2025
                 </span>
               </div>
+              </div>
             </div>
 
-            {/* Hero Showcase Graphic (New Grainy Pastel Gradient Dashboard Banner) */}
+            {/* Hero Showcase Graphic (Wide 980px Centered Stage) */}
             <div className="w-full rounded-[24px] overflow-hidden border border-[rgba(120,119,116,0.22)] bg-[#f0ede7]">
               <img
                 src="/assets/heckerpeople/hero-banner.png"
@@ -176,8 +191,8 @@ export default function HeckerPeopleCaseStudyPage() {
               />
             </div>
 
-            {/* Opening Editorial Narrative (MasteryHive-style Story Hook) */}
-            <div className="w-full flex flex-col gap-[18px] text-[16px] leading-[1.7] text-[#57534e] pt-[8px]">
+            {/* Opening Editorial Narrative (Centered 680px Reading Column) */}
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[18px] text-[16px] leading-[1.7] text-[#57534e] pt-[8px]">
               <p>
                 Every growing company keeps two versions of its workforce. One
                 lives with HR: employee files, leave requests, KPI sheets, and
@@ -233,13 +248,13 @@ export default function HeckerPeopleCaseStudyPage() {
           {/* 2. At a Glance + Quick-Jump Strip */}
           <section
             id="at-a-glance"
-            className="scroll-mt-[110px] flex flex-col gap-[28px]"
+            className="scroll-mt-[110px] w-full max-w-[680px] mx-auto flex flex-col gap-[24px]"
           >
             <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
               At a Glance
             </h2>
 
-            <div className="flex flex-col gap-[18px] max-w-[780px] text-[15px] sm:text-[16px] leading-[1.65] text-[#57534e]">
+            <div className="flex flex-col gap-[18px] text-[15px] sm:text-[16px] leading-[1.65] text-[#57534e]">
               <p>
                 <strong className="text-[#0f172a] font-semibold">
                   My role.
@@ -294,13 +309,13 @@ export default function HeckerPeopleCaseStudyPage() {
           {/* 3. One Screen to Start (Annotated Dashboard) */}
           <section
             id="one-screen"
-            className="scroll-mt-[110px] flex flex-col gap-[24px]"
+            className="scroll-mt-[110px] flex flex-col gap-[28px]"
           >
-            <div className="flex flex-col gap-[12px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 One Screen to Start
               </h2>
-              <p className="text-[16px] leading-[1.6] text-[#57534e] max-w-[760px]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 Before diving into every workflow, the Employee Dashboard shows
                 the design philosophy in one frame: surface what needs attention
                 this week, pair biometric attendance with live request status,
@@ -316,11 +331,11 @@ export default function HeckerPeopleCaseStudyPage() {
             id="the-problem"
             className="scroll-mt-[110px] flex flex-col gap-[28px]"
           >
-            <div className="flex flex-col gap-[12px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 The Problem
               </h2>
-              <p className="text-[16px] leading-[1.6] text-[#57534e] max-w-[760px]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 Across Nigerian and African mid-market companies, HR teams often
                 run payroll, attendance, leave requests, and appraisals across
                 four disconnected tools. Every month-end becomes a manual
@@ -348,13 +363,13 @@ export default function HeckerPeopleCaseStudyPage() {
           {/* 5. The HR Lifecycle (MasteryHive "What goes wrong quietly" Stepper) */}
           <section
             id="lifecycle"
-            className="scroll-mt-[110px] flex flex-col gap-[24px]"
+            className="scroll-mt-[110px] flex flex-col gap-[28px]"
           >
-            <div className="flex flex-col gap-[12px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 Mapping What Goes Wrong Quietly
               </h2>
-              <p className="text-[16px] leading-[1.6] text-[#57534e] max-w-[760px]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 Rather than designing isolated HR screens, we mapped the five
                 connected stages of every employee&apos;s monthly cycle—asking at
                 each stage what breaks silently if the interface doesn&apos;t
@@ -368,13 +383,13 @@ export default function HeckerPeopleCaseStudyPage() {
           {/* 6. One Platform, Two Experiences (Barrel AI Split Comparison) */}
           <section
             id="admin-vs-employee"
-            className="scroll-mt-[110px] flex flex-col gap-[24px]"
+            className="scroll-mt-[110px] flex flex-col gap-[28px]"
           >
-            <div className="flex flex-col gap-[12px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 One Platform, Two Experiences
               </h2>
-              <p className="text-[16px] leading-[1.6] text-[#57534e] max-w-[760px]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 Compare the exact same Attendance screen across both roles. HR
                 Admins see a 15-module sidebar, company-wide clock-in counts,
                 reports, and employee filters—while Employees see a focused
@@ -389,13 +404,13 @@ export default function HeckerPeopleCaseStudyPage() {
           {/* 7. Attendance, Leave & Exemptions */}
           <section
             id="attendance"
-            className="scroll-mt-[110px] flex flex-col gap-[24px]"
+            className="scroll-mt-[110px] flex flex-col gap-[28px]"
           >
-            <div className="flex flex-col gap-[12px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 Attendance, Leave &amp; Exemptions
               </h2>
-              <p className="text-[16px] leading-[1.6] text-[#57534e] max-w-[760px]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 Attendance is where physical work meets payroll math. We
                 designed a scannable work-week and monthly calendar with status
                 filter pills, a live{" "}
@@ -413,13 +428,13 @@ export default function HeckerPeopleCaseStudyPage() {
           {/* 8. Settling Conflicting Requests (Single Continuous Admin Flow) */}
           <section
             id="approvals"
-            className="scroll-mt-[110px] flex flex-col gap-[24px]"
+            className="scroll-mt-[110px] flex flex-col gap-[28px]"
           >
-            <div className="flex flex-col gap-[12px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 Resolving Conflicting Requests
               </h2>
-              <p className="text-[16px] leading-[1.6] text-[#57534e] max-w-[760px]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 Approving leave in isolation is one of the quietest ways teams
                 lose coverage. Inside{" "}
                 <strong className="text-[#0f172a] font-medium">
@@ -465,13 +480,13 @@ export default function HeckerPeopleCaseStudyPage() {
           {/* 9. Salary Module Flow (Single Continuous Admin Bulk Payroll Flow) */}
           <section
             id="payroll"
-            className="scroll-mt-[110px] flex flex-col gap-[24px]"
+            className="scroll-mt-[110px] flex flex-col gap-[28px]"
           >
-            <div className="flex flex-col gap-[12px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 Creating &amp; Verifying Bulk Payroll
               </h2>
-              <p className="text-[16px] leading-[1.6] text-[#57534e] max-w-[760px]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 Instead of treating payroll as a single risky &ldquo;Run&rdquo;
                 button, we designed{" "}
                 <strong className="text-[#0f172a] font-medium">
@@ -516,13 +531,13 @@ export default function HeckerPeopleCaseStudyPage() {
           {/* 10. Company Appraisal Flow (Single Continuous Flow Matching Figma) */}
           <section
             id="kpi-evaluation"
-            className="scroll-mt-[110px] flex flex-col gap-[24px]"
+            className="scroll-mt-[110px] flex flex-col gap-[28px]"
           >
-            <div className="flex flex-col gap-[12px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 Company Appraisal Flow
               </h2>
-              <p className="text-[16px] leading-[1.6] text-[#57534e] max-w-[760px]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 Performance reviews stall when objectives, behavioral ratings,
                 and training plans live in scattered forms. Inside{" "}
                 <strong className="text-[#0f172a] font-medium">
@@ -565,21 +580,22 @@ export default function HeckerPeopleCaseStudyPage() {
             />
           </section>
 
-          {/* 11. Design System, Brand & Website (HandyNaija Carousel Pattern) */}
+          {/* 11. Design System, Brand & Website (Hidden for now)
           <section id="design-system" className="scroll-mt-[110px]">
             <HeckerPeopleBrandCarousel />
           </section>
+          */}
 
           {/* 12. What I Learned (Aligned with HandyNaija) */}
           <section
             id="what-i-learned"
-            className="scroll-mt-[110px] flex flex-col gap-[36px]"
+            className="scroll-mt-[110px] flex flex-col gap-[56px]"
           >
-            <div className="flex flex-col gap-[18px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[18px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 What I Learned
               </h2>
-              <ul className="list-disc pl-[22px] flex flex-col gap-[18px] text-[16px] leading-[1.6] text-[#57534e]">
+              <ul className="list-disc pl-[22px] flex flex-col gap-[18px] text-[16px] leading-[1.65] text-[#57534e]">
                 {learnings.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -589,8 +605,7 @@ export default function HeckerPeopleCaseStudyPage() {
             {/* Next Case Studies */}
             <MoreCaseStudies currentSlug="heckerpeople" />
           </section>
-        </div>
-      </div>
+      </article>
     </div>
   );
 }

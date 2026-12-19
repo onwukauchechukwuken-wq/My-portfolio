@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import CaseStudySidebar from "@/components/handynaija/CaseStudySidebar";
+import CaseStudyContents from "@/components/CaseStudyContents";
 import SelectProShowcase from "@/components/handynaija/SelectProShowcase";
 import MilestoneEscrowPlayer from "@/components/handynaija/MilestoneEscrowPlayer";
 import CoreFlowsSwitcher from "@/components/handynaija/CoreFlowsSwitcher";
@@ -69,47 +69,61 @@ const shippedPoints = [
   "Match only with verified pros showing upfront starting rates",
 ];
 
+const handyNaijaToc = [
+  { id: "overview", label: "Overview" },
+  { id: "the-problem", label: "The Problem" },
+  { id: "insights", label: "Insights" },
+  { id: "users", label: "Users" },
+  { id: "user-flow", label: "User Flow" },
+  { id: "structured-scoping", label: "Structured Scoping" },
+  { id: "select-pro", label: "Select Pro" },
+  { id: "milestone-escrow", label: "Milestone Escrow" },
+  { id: "core-flows", label: "Core Flows" },
+  { id: "brand-guidelines", label: "Brand Guidelines" },
+  { id: "what-i-learned", label: "What I Learned" },
+];
+
 export default function HandyNaijaCaseStudyPage() {
   return (
-    <div className="w-full pt-[44px] md:pt-[64px] pb-[48px]">
-      <div className="max-w-[1420px] mx-auto px-6 md:px-10 flex items-start justify-center gap-[44px] xl:gap-[88px] 2xl:gap-[112px]">
-        {/* Left Sticky Table of Contents */}
-        <CaseStudySidebar />
+    <div className="w-full pt-[44px] md:pt-[64px] pb-[72px]">
+      {/* Auto-hidden MasteryHive-style floating Contents rail */}
+      <CaseStudyContents items={handyNaijaToc} />
 
-        {/* Main 1000px Editorial Column */}
-        <div className="w-full max-w-[1000px] flex flex-col gap-[88px] md:gap-[112px]">
+      {/* Centered Editorial Case Study Container (680px prose + 980px visual stages) */}
+      <article className="max-w-[980px] mx-auto px-5 sm:px-8 flex flex-col gap-[88px] md:gap-[112px]">
           {/* 1. Overview / Hero */}
-          <section id="overview" className="scroll-mt-[110px] flex flex-col gap-[32px]">
-            <Link
-              href="/#work"
-              className="inline-flex items-center gap-[6px] text-[14px] text-[#57534e] hover:text-[#0f172a] transition-colors w-fit"
-            >
-              <span aria-hidden="true">←</span>
-              <span>Back to Work</span>
-            </Link>
+          <section id="overview" className="scroll-mt-[110px] flex flex-col gap-[36px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[28px]">
+              <Link
+                href="/#work"
+                className="inline-flex items-center gap-[6px] text-[14px] text-[#57534e] hover:text-[#0f172a] transition-colors w-fit"
+              >
+                <span aria-hidden="true">←</span>
+                <span>Back to Work</span>
+              </Link>
 
-            <div className="flex flex-col gap-[16px] max-w-[840px]">
-              <div className="flex flex-col gap-[8px]">
-                <h1 className="font-editorial text-[38px] sm:text-[46px] leading-[1.15] text-[#0f172a] font-medium">
-                  HandyNaija
-                </h1>
-                <p className="text-[17px] leading-[1.5] text-[#57534e]">
-                  Turning informal artisan hiring into a trusted escrow workflow
+              <div className="flex flex-col gap-[16px]">
+                <div className="flex flex-col gap-[8px]">
+                  <h1 className="font-editorial text-[38px] sm:text-[46px] leading-[1.15] text-[#0f172a] font-medium">
+                    HandyNaija
+                  </h1>
+                  <p className="text-[17px] leading-[1.5] text-[#57534e]">
+                    Turning informal artisan hiring into a trusted escrow workflow
+                  </p>
+                </div>
+                <p className="text-[16px] leading-[1.65] text-[#57534e]">
+                  Hiring a home technician in Lagos usually relies on unverified
+                  referrals, vague pricing, and risky cash deposits. I designed
+                  HandyNaija from the ground up—creating the customer and artisan
+                  mobile apps, a structured 3-step booking and escrow flow, and
+                  the brand identity—to make local home services safe,
+                  transparent, and dependable.
                 </p>
               </div>
-              <p className="text-[16px] leading-[1.6] text-[#57534e]">
-                Hiring a home technician in Lagos usually relies on unverified
-                referrals, vague pricing, and risky cash deposits. I designed
-                HandyNaija from the ground up—creating the customer and artisan
-                mobile apps, a structured 3-step booking and escrow flow, and
-                the brand identity—to make local home services safe,
-                transparent, and dependable.
-              </p>
-            </div>
 
-            {/* Metadata Table */}
-            <div className="w-full flex flex-col border-b border-[#e7e5e4]">
-              <div className="border-t border-[#e7e5e4] py-[20px] grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-8 items-center">
+              {/* Metadata Table */}
+              <div className="w-full flex flex-col">
+              <div className="py-[20px] grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-8 items-center">
                 <span className="text-[14px] text-[#78716c]">Role</span>
                 <span className="text-[15px] sm:text-[16px] text-[#0f172a] leading-[1.45]">
                   Senior Product Designer (contract) · Product direction ·
@@ -159,6 +173,7 @@ export default function HandyNaijaCaseStudyPage() {
                   June 2026 - Present
                 </span>
               </div>
+              </div>
             </div>
 
             {/* Hero Showcase Graphic */}
@@ -173,7 +188,7 @@ export default function HandyNaijaCaseStudyPage() {
           </section>
 
           {/* 2. The Problem: Challenge / Solution / Impact */}
-          <section id="the-problem" className="scroll-mt-[110px] flex flex-col gap-[44px]">
+          <section id="the-problem" className="scroll-mt-[110px] w-full max-w-[680px] mx-auto flex flex-col gap-[40px]">
             {[
               {
                 label: "Challenge",
@@ -190,12 +205,12 @@ export default function HandyNaijaCaseStudyPage() {
             ].map((row) => (
               <div
                 key={row.label}
-                className="border-b border-[#e7e5e4] pb-[40px] flex flex-col md:flex-row items-start gap-4 md:gap-[180px]"
+                className="border-b border-[#e7e5e4] pb-[36px] flex flex-col sm:flex-row items-start gap-3 sm:gap-[64px]"
               >
-                <h2 className="font-editorial text-[24px] leading-[1.2] text-[#0f172a] font-normal w-[130px] shrink-0">
+                <h2 className="font-editorial text-[24px] leading-[1.2] text-[#0f172a] font-normal w-[120px] shrink-0">
                   {row.label}
                 </h2>
-                <p className="text-[15px] leading-[1.6] text-[#57534e] flex-1">
+                <p className="text-[15px] sm:text-[16px] leading-[1.65] text-[#57534e] flex-1">
                   {row.body}
                 </p>
               </div>
@@ -260,12 +275,12 @@ export default function HandyNaijaCaseStudyPage() {
           </section>
 
           {/* 4. Who I Designed For */}
-          <section id="users" className="scroll-mt-[110px] flex flex-col gap-[36px]">
-            <div className="flex flex-col gap-[12px]">
+          <section id="users" className="scroll-mt-[110px] flex flex-col gap-[32px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 Who I Designed For
               </h2>
-              <p className="text-[16px] leading-[1.55] text-[#57534e]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 HandyNaija is a two-sided marketplace. Designing a trusted
                 booking loop meant balancing the homeowner&apos;s need for
                 safety and transparent pricing against the artisan&apos;s need
@@ -355,12 +370,12 @@ export default function HandyNaijaCaseStudyPage() {
           </section>
 
           {/* 5. User Flow */}
-          <section id="user-flow" className="scroll-mt-[110px] flex flex-col gap-[36px]">
-            <div className="flex flex-col gap-[12px]">
+          <section id="user-flow" className="scroll-mt-[110px] flex flex-col gap-[32px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 User Flow
               </h2>
-              <p className="text-[16px] leading-[1.55] text-[#57534e]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 I mapped both sides of the marketplace end-to-end before
                 touching high-fidelity UI—the homeowner&apos;s
                 request-to-booking journey and the artisan&apos;s
@@ -394,13 +409,13 @@ export default function HandyNaijaCaseStudyPage() {
           {/* 6. Structured Scoping */}
           <section
             id="structured-scoping"
-            className="scroll-mt-[110px] flex flex-col gap-[36px]"
+            className="scroll-mt-[110px] flex flex-col gap-[32px]"
           >
-            <div className="flex flex-col gap-[12px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 Structured Scoping
               </h2>
-              <p className="text-[16px] leading-[1.55] text-[#57534e]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 Our earliest instinct was a familiar directory model—let users
                 browse nearby artisans and message them directly. Testing
                 revealed a fatal flaw: open chat immediately dragged
@@ -502,13 +517,13 @@ export default function HandyNaijaCaseStudyPage() {
           {/* 8. Milestone Escrow (Interactive Video Player) */}
           <section
             id="milestone-escrow"
-            className="scroll-mt-[110px] flex flex-col gap-[36px]"
+            className="scroll-mt-[110px] flex flex-col gap-[32px]"
           >
-            <div className="flex flex-col gap-[12px]">
+            <div className="w-full max-w-[680px] mx-auto flex flex-col gap-[12px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
                 Milestone Escrow
               </h2>
-              <p className="text-[16px] leading-[1.55] text-[#57534e]">
+              <p className="text-[16px] leading-[1.65] text-[#57534e]">
                 Neither side trusts direct cash before work is verified—paying
                 upfront scares homeowners, while commuting without commitment
                 scares artisans across Lagos traffic. I designed a 3-state
@@ -521,11 +536,13 @@ export default function HandyNaijaCaseStudyPage() {
             <MilestoneEscrowPlayer />
           </section>
 
-          {/* 9. Core Flows (Interactive 5-Flow Video Switcher) */}
+          {/* 9. Core Flows (Interactive 4-Flow Video Switcher) */}
           <section id="core-flows" className="scroll-mt-[110px] flex flex-col gap-[28px]">
-            <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
-              Core Flows
-            </h2>
+            <div className="w-full max-w-[680px] mx-auto">
+              <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
+                Core Flows
+              </h2>
+            </div>
             <CoreFlowsSwitcher />
           </section>
 
@@ -535,11 +552,11 @@ export default function HandyNaijaCaseStudyPage() {
           </section>
 
           {/* 11. What I Learned */}
-          <section id="what-i-learned" className="scroll-mt-[110px] flex flex-col gap-[18px]">
+          <section id="what-i-learned" className="scroll-mt-[110px] w-full max-w-[680px] mx-auto flex flex-col gap-[18px]">
             <h2 className="font-editorial text-[32px] leading-[1.2] text-[#0f172a] font-medium">
               What I Learned
             </h2>
-            <ul className="list-disc pl-[22px] flex flex-col gap-[18px] text-[16px] leading-[1.6] text-[#57534e]">
+            <ul className="list-disc pl-[22px] flex flex-col gap-[18px] text-[16px] leading-[1.65] text-[#57534e]">
               <li>
                 In informal markets, trust is a UI problem, not a policy
                 problem. Users rarely read terms of service; they look for
@@ -567,8 +584,7 @@ export default function HandyNaijaCaseStudyPage() {
           <section className="w-full pt-[12px]">
             <MoreCaseStudies currentSlug="handynaija" />
           </section>
-        </div>
-      </div>
+      </article>
     </div>
   );
 }

@@ -127,6 +127,10 @@ body {
   animation: page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+.animate-fade-in {
+  animation: page-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 @keyframes scroll-hint-wave {
   0%, 100% {
     transform: translateY(0);

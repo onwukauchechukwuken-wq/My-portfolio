@@ -13,7 +13,7 @@ const tocItems = [
   { id: "approvals", label: "Conflicting Requests" },
   { id: "payroll", label: "Bulk Payroll" },
   { id: "kpi-evaluation", label: "Company Appraisal" },
-  { id: "design-system", label: "Design System" },
+  // { id: "design-system", label: "Design System" },
   { id: "what-i-learned", label: "What I Learned" },
 ];
 
