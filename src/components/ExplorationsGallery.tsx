@@ -4,33 +4,13 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   explorations,
-  type ExplorationCategory,
   type ExplorationItem,
 } from "@/data/explorations";
 
-type FilterValue = "all" | ExplorationCategory;
-
-const uiCount = explorations.filter((i) => i.category === "ui").length;
-const illustrationCount = explorations.filter(
-  (i) => i.category === "illustration"
-).length;
-
-const filters: { value: FilterValue; label: string; count: number }[] = [
-  { value: "all", label: "All", count: explorations.length },
-  { value: "ui", label: "UI Designs", count: uiCount },
-  { value: "illustration", label: "Illustrations", count: illustrationCount },
-];
-
 export default function ExplorationsGallery() {
-  const [activeFilter, setActiveFilter] = useState<FilterValue>("all");
   const [selectedItem, setSelectedItem] = useState<ExplorationItem | null>(
     null
   );
-
-  const visibleItems =
-    activeFilter === "all"
-      ? explorations
-      : explorations.filter((item) => item.category === activeFilter);
 
   // Lock body scroll & close modal on Escape
   useEffect(() => {
@@ -55,64 +35,21 @@ export default function ExplorationsGallery() {
   return (
     <div className="w-full">
       {/* Page Header */}
-      <section className="w-full pt-[48px] md:pt-[72px] pb-[28px] md:pb-[36px] px-5 sm:px-6 md:px-10">
+      <section className="w-full pt-[48px] md:pt-[72px] pb-[32px] md:pb-[40px] px-5 sm:px-6 md:px-10">
         <div className="max-w-[1200px] mx-auto flex flex-col gap-[12px]">
           <h1 className="font-editorial text-[40px] sm:text-[48px] leading-[1.12] tracking-[-0.015em] text-[#0f172a] font-normal">
             Explorations
           </h1>
           <p className="text-[16px] sm:text-[17px] leading-[1.55] text-[#57534e] max-w-[40rem]">
-            Design shots, UI experiments, and digital illustrations. Click any
-            piece to inspect it up close.
+            Design shots, UI experiments, and digital illustrations.
           </p>
         </div>
       </section>
 
-      {/* Filter Pills Bar */}
-      <div className="w-full pb-[28px] md:pb-[36px] px-5 sm:px-6 md:px-10">
-        <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-4">
-          <div
-            role="tablist"
-            aria-label="Filter explorations"
-            className="inline-flex items-center gap-[4px] bg-[#f0ede7] border border-[rgba(120,119,116,0.28)] rounded-full p-[4px]"
-          >
-            {filters.map((filter) => {
-              const isActive = activeFilter === filter.value;
-              return (
-                <button
-                  key={filter.value}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveFilter(filter.value)}
-                  className={`inline-flex items-center gap-[6px] px-[14px] sm:px-[16px] py-[7px] rounded-full text-[13px] sm:text-[14px] font-medium transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? "bg-[#0f172a] text-white shadow-xs"
-                      : "text-[#57534e] hover:text-[#0f172a]"
-                  }`}
-                >
-                  <span>{filter.label}</span>
-                  <span
-                    className={`text-[11px] tabular-nums ${
-                      isActive ? "text-white/70" : "text-[#78716c]"
-                    }`}
-                  >
-                    {filter.count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <p className="hidden sm:block text-[13px] text-[#78716c]">
-            Click a piece to open it.
-          </p>
-        </div>
-      </div>
-
       {/* Natural-Aspect Masonry Grid (4-col desktop, 3-col tablet, 1-col mobile) */}
       <section className="w-full px-5 sm:px-6 md:px-10 pb-[40px]">
         <div className="max-w-[1200px] mx-auto columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-[18px]">
-          {visibleItems.map((item) => (
+          {explorations.map((item) => (
             <button
               key={item.id}
               type="button"
