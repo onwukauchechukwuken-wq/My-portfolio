@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MaskReveal from "@/components/MaskReveal";
 
 export default function HeroSection() {
   return (
@@ -7,88 +8,100 @@ export default function HeroSection() {
         {/* Left Editorial Intro */}
         <div className="font-editorial text-[26px] sm:text-[30px] lg:text-[28px] leading-[1.28] md:leading-[1.22] tracking-[-0.01em] flex flex-col gap-[10px] shrink-0 max-w-full">
           {/* Line 1 */}
-          <div className="flex flex-wrap items-center gap-x-[8px] gap-y-1">
-            <span className="text-[#57534e]">Hello, I’m</span>
-            <span className="inline-block relative size-[36px] sm:size-[40px] rounded-[5.333px] overflow-hidden shrink-0 align-middle transition-transform duration-300 hover:scale-105 hover:-rotate-2">
-              <img
-                src="/assets/avatar-uche.png"
-                alt="Uche Onwuka"
-                className="size-full object-cover block"
-              />
-            </span>
-            <span className="text-[#0f172a]">Uche Onwuka.</span>
-          </div>
-
-          {/* Line 2 */}
-          <p className="leading-[1.28] md:leading-[1.22]">
-            <span className="text-[#57534e]">A </span>
-            <span className="text-[#0f172a]">Product Designer</span>
-            <span className="text-[#57534e]"> Currently </span>
-            <span className="text-black">Working at</span>
-          </p>
-
-          {/* Line 3 */}
-          <div className="flex flex-wrap items-center gap-x-[8px] gap-y-2">
-            <a
-              href="https://heckerbella.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-[5px] border-b border-dashed border-[#57534e] pb-[1px] hover:opacity-80 transition-opacity"
-            >
-              <span className="bg-black border-[0.5px] border-[#57534e] rounded-[6px] w-[29.66px] h-[30px] inline-flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
-                <span
-                  aria-hidden="true"
-                  className="bg-white size-[18px] block"
-                  style={{
-                    maskImage: 'url("/assets/heckerbella-mask.png")',
-                    WebkitMaskImage: 'url("/assets/heckerbella-mask.png")',
-                    maskRepeat: "no-repeat",
-                    WebkitMaskRepeat: "no-repeat",
-                    maskSize: "18px 18px",
-                    WebkitMaskSize: "18px 18px",
-                  }}
+          <MaskReveal variant="text" immediate delay={40}>
+            <div className="flex flex-wrap items-center gap-x-[8px] gap-y-1">
+              <span className="text-[var(--fg-secondary)]">Hello, I’m</span>
+              <span className="inline-block relative size-[36px] sm:size-[40px] rounded-[5.333px] overflow-hidden shrink-0 align-middle transition-transform duration-300 hover:scale-105 hover:-rotate-2">
+                <img
+                  src="/assets/avatar-uche.png"
+                  alt="Uche Onwuka"
+                  className="size-full object-cover block theme-icon"
                 />
               </span>
-              <span className="text-black">Heckerbella</span>
-            </a>
+              <span className="text-[var(--fg-primary)]">Uche Onwuka.</span>
+            </div>
+          </MaskReveal>
 
-            <span className="text-[#57534e]">
-              Based In <span aria-label="Nigeria">🇳🇬</span>{" "}
-              <span className="text-[#0f172a]">Nigeria, Lagos.</span>
-            </span>
-          </div>
+          {/* Line 2 */}
+          <MaskReveal variant="text" immediate delay={130}>
+            <p className="leading-[1.28] md:leading-[1.22]">
+              <span className="text-[var(--fg-secondary)]">A </span>
+              <span className="text-[var(--fg-primary)]">Product Designer</span>
+              <span className="text-[var(--fg-secondary)]"> Currently </span>
+              <span className="text-[var(--fg-primary)]">Working at</span>
+            </p>
+          </MaskReveal>
+
+          {/* Line 3 */}
+          <MaskReveal variant="text" immediate delay={220}>
+            <div className="flex flex-wrap items-center gap-x-[8px] gap-y-2">
+              <a
+                href="https://heckerbella.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-[5px] border-b border-dashed border-[var(--fg-secondary)] pb-[1px] hover:opacity-80 transition-opacity"
+              >
+                <span className="bg-black border-[0.5px] border-[#57534e] rounded-[6px] w-[29.66px] h-[30px] inline-flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                  <span
+                    aria-hidden="true"
+                    className="bg-white size-[18px] block"
+                    style={{
+                      maskImage: 'url("/assets/heckerbella-mask.png")',
+                      WebkitMaskImage: 'url("/assets/heckerbella-mask.png")',
+                      maskRepeat: "no-repeat",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskSize: "18px 18px",
+                      WebkitMaskSize: "18px 18px",
+                    }}
+                  />
+                </span>
+                <span className="text-[var(--fg-primary)]">Heckerbella</span>
+              </a>
+
+              <span className="text-[var(--fg-secondary)]">
+                Based In <span aria-label="Nigeria">🇳🇬</span>{" "}
+                <span className="text-[var(--fg-primary)]">Nigeria, Lagos.</span>
+              </span>
+            </div>
+          </MaskReveal>
         </div>
 
         {/* Right Bio & Glossy CTA Buttons */}
-        <div className="flex flex-col gap-[24px] md:gap-[22px] items-start w-full lg:max-w-[420px]">
-          <p className="text-[16px] leading-[1.55] md:leading-[1.5] text-[#57534e]">
-            In my experience, I have designed user interfaces and end-to-end
-            experiences, architected modular component libraries, and shipped
-            web and mobile products across companies like{" "}
-            <a
-              href="https://heckerbella.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-from-font underline-offset-2 hover:text-[#0f172a] transition-colors"
-            >
-              Heckerbella
-            </a>
-            ,{" "}
-            <Link
-              href="/case-studies/handynaija"
-              className="underline decoration-from-font underline-offset-2 hover:text-[#0f172a] transition-colors"
-            >
-              HandyNaija
-            </Link>
-            , and{" "}
-            <Link
-              href="/case-studies/rentimo"
-              className="underline decoration-from-font underline-offset-2 hover:text-[#0f172a] transition-colors"
-            >
-              Rentimo
-            </Link>
-            .
-          </p>
+        <MaskReveal
+          variant="text"
+          immediate
+          delay={280}
+          className="w-full lg:max-w-[420px]"
+        >
+          <div className="flex flex-col gap-[24px] md:gap-[22px] items-start w-full">
+            <p className="text-[16px] leading-[1.55] md:leading-[1.5] text-[var(--fg-secondary)]">
+              In my experience, I have designed user interfaces and end-to-end
+              experiences, architected modular component libraries, and shipped
+              web and mobile products across companies like{" "}
+              <a
+                href="https://heckerbella.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-from-font underline-offset-2 hover:text-[var(--fg-primary)] transition-colors"
+              >
+                Heckerbella
+              </a>
+              ,{" "}
+              <Link
+                href="/case-studies/handynaija"
+                className="underline decoration-from-font underline-offset-2 hover:text-[var(--fg-primary)] transition-colors"
+              >
+                HandyNaija
+              </Link>
+              , and{" "}
+              <Link
+                href="/case-studies/rentimo"
+                className="underline decoration-from-font underline-offset-2 hover:text-[var(--fg-primary)] transition-colors"
+              >
+                Rentimo
+              </Link>
+              .
+            </p>
 
           {/* Stacked vertically on phone, side-by-side on tablet & desktop */}
           <div className="flex flex-col md:flex-row items-stretch md:items-center gap-[12px] w-full md:w-auto">
@@ -130,7 +143,8 @@ export default function HeroSection() {
               </span>
             </a>
           </div>
-        </div>
+          </div>
+        </MaskReveal>
       </div>
     </section>
   );

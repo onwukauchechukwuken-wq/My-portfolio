@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navItems = [
   {
@@ -106,54 +107,57 @@ export default function Navbar() {
         <div
           className={`flex md:hidden items-center justify-between w-full px-3 py-2 rounded-[14px] transition-all duration-300 ${
             scrolled
-              ? "bg-[#faf9f5]/90 backdrop-blur-md border border-[#787774]/15 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.16)]"
+              ? "bg-[var(--bg-nav)] backdrop-blur-md border border-[var(--stroke-subtle)] shadow-[0_10px_28px_-14px_rgba(15,23,42,0.16)]"
               : "bg-transparent border border-transparent"
           }`}
         >
           <Link
             href="/"
-            className="flex items-center gap-[10px] text-[#0f172a]"
+            className="flex items-center gap-[10px] text-[var(--fg-primary)]"
           >
             <img
               src="/assets/avatar-uche.png"
               alt="Uche Onwuka"
-              className="size-[30px] rounded-[6px] object-cover"
+              className="size-[30px] rounded-[6px] object-cover theme-icon"
             />
             <span className="font-editorial text-[19px] leading-none tracking-[-0.01em]">
               Uche Onwuka
             </span>
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={drawerOpen}
-            className="size-[40px] rounded-[10px] bg-[#f0ede7]/90 border border-[#787774]/25 flex items-center justify-center text-[#0f172a] active:scale-95 transition-transform cursor-pointer"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+          <div className="flex items-center gap-2">
+            <ThemeToggle className="size-[40px] bg-[var(--bg-card)]/90 border border-[var(--stroke-subtle)]" />
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={drawerOpen}
+              className="size-[40px] rounded-[10px] bg-[var(--bg-card)]/90 border border-[var(--stroke-subtle)] flex items-center justify-center text-[var(--fg-primary)] active:scale-95 transition-transform cursor-pointer"
             >
-              <line x1="4" y1="7" x2="20" y2="7" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="17" x2="20" y2="17" />
-            </svg>
-          </button>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         {/* Tablet & Desktop Centered Navbar (>= md) */}
         <nav
           aria-label="Primary Navigation"
-          className={`hidden md:flex items-center p-[8px] rounded-[16px] max-w-full overflow-x-auto no-scrollbar transition-all duration-300 ${
+          className={`hidden md:flex items-center gap-1 p-[8px] rounded-[16px] max-w-full overflow-x-auto no-scrollbar transition-all duration-300 ${
             scrolled
-              ? "bg-[#faf9f5]/85 backdrop-blur-md border border-[#787774]/15 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.16)]"
+              ? "bg-[var(--bg-nav)] backdrop-blur-md border border-[var(--stroke-subtle)] shadow-[0_10px_28px_-14px_rgba(15,23,42,0.16)]"
               : "bg-transparent border border-transparent"
           }`}
         >
@@ -167,8 +171,8 @@ export default function Navbar() {
 
               const linkClass = `group flex items-center gap-[6px] px-[12px] py-[8px] rounded-[8px] text-[15px] lg:text-[16px] leading-normal transition-all duration-200 ${
                 isActive
-                  ? "text-[#0f172a] font-medium bg-[#f0ede7]/80"
-                  : "text-[#0f172a]/85 font-normal hover:text-[#0f172a] hover:bg-[#f0ede7]/60"
+                  ? "text-[var(--fg-primary)] font-medium bg-[var(--bg-card)]"
+                  : "text-[var(--fg-primary)]/85 font-normal hover:text-[var(--fg-primary)] hover:bg-[var(--bg-card)]/70"
               }`;
 
               const inner = (
@@ -179,7 +183,7 @@ export default function Navbar() {
                       alt=""
                       width={16}
                       height={16}
-                      className="size-[16px] block"
+                      className="size-[16px] block theme-icon"
                     />
                   </span>
                   <span className="whitespace-nowrap">{item.label}</span>
@@ -206,6 +210,11 @@ export default function Navbar() {
               );
             })}
           </ul>
+          <span
+            aria-hidden="true"
+            className="h-5 w-px bg-[var(--stroke-subtle)] mx-1 shrink-0"
+          />
+          <ThemeToggle className="size-[36px] shrink-0" />
         </nav>
       </header>
 
@@ -289,7 +298,7 @@ export default function Navbar() {
                         alt=""
                         width={18}
                         height={18}
-                        className="size-[18px] shrink-0"
+                        className="size-[18px] shrink-0 theme-icon"
                       />
                       <span>{item.label}</span>
                     </>

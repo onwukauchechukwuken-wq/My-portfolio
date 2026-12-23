@@ -2,13 +2,71 @@
 
 :root {
   --bg-page: #faf9f5;
+  --bg-page-rgb: 250, 249, 245;
   --bg-card: #f0ede7;
+  --bg-nav: rgba(250, 249, 245, 0.88);
   --fg-primary: #0f172a;
   --fg-heading: #222227;
   --fg-secondary: #57534e;
   --fg-tertiary: #78716c;
   --stroke-card: rgba(120, 119, 116, 0.4);
   --stroke-subtle: rgba(120, 119, 116, 0.16);
+  color-scheme: light;
+}
+
+html.dark {
+  --bg-page: #141312;
+  --bg-page-rgb: 20, 19, 18;
+  --bg-card: #1e1d1a;
+  --bg-nav: rgba(20, 19, 18, 0.86);
+  --fg-primary: #f5f3ee;
+  --fg-heading: #faf9f5;
+  --fg-secondary: #a8a29e;
+  --fg-tertiary: #87817b;
+  --stroke-card: rgba(250, 249, 245, 0.18);
+  --stroke-subtle: rgba(250, 249, 245, 0.11);
+  color-scheme: dark;
+}
+
+/* View Transitions API: Dark-mode radial ink wipe */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.dark .theme-icon {
+  filter: invert(1) brightness(1.08);
+}
+
+/* Site-wide dark-mode overrides for subpages using hardcoded palette utilities */
+html.dark .bg-\[\#faf9f5\] {
+  background-color: var(--bg-page);
+}
+html.dark .bg-\[\#f0ede7\] {
+  background-color: var(--bg-card);
+}
+html.dark .text-\[\#0f172a\],
+html.dark .text-\[\#222227\],
+html.dark .text-black {
+  color: var(--fg-primary);
+}
+html.dark .text-\[\#57534e\] {
+  color: var(--fg-secondary);
+}
+html.dark .text-\[\#78716c\] {
+  color: var(--fg-tertiary);
+}
+html.dark .border-\[\#e7e5e4\] {
+  border-color: var(--stroke-subtle);
 }
 
 @theme inline {
@@ -155,6 +213,10 @@ body {
     border-color 0.3s ease;
 }
 
+html.dark .triptych-card {
+  background: linear-gradient(180deg, #1b1a17 0%, #23211d 55%, #191815 100%);
+}
+
 .triptych-phone {
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
@@ -191,6 +253,52 @@ body {
   }
 }
 
+/* Mask Reveals (clip-path & overflow-hidden curtain wipes) */
+.mask-reveal-text {
+  overflow: hidden;
+}
+
+.mask-reveal-text .mask-reveal-inner {
+  transform: translate3d(0, 108%, 0);
+  clip-path: inset(0 0 100% 0);
+  opacity: 0.001;
+  transition:
+    transform var(--mask-duration, 680ms) cubic-bezier(0.22, 1, 0.36, 1) var(--mask-delay, 0ms),
+    clip-path var(--mask-duration, 680ms) cubic-bezier(0.22, 1, 0.36, 1) var(--mask-delay, 0ms),
+    opacity 360ms ease var(--mask-delay, 0ms);
+  will-change: transform, clip-path;
+}
+
+.mask-reveal-text[data-revealed="true"] .mask-reveal-inner {
+  transform: translate3d(0, 0, 0);
+  clip-path: inset(0 0 0% 0);
+  opacity: 1;
+}
+
+.mask-reveal-media {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.mask-reveal-media .mask-reveal-inner {
+  width: 100%;
+  height: 100%;
+  clip-path: inset(16% 0 0 0 round 16px);
+  transform: translate3d(0, 22px, 0) scale(1.035);
+  opacity: 0.001;
+  transition:
+    clip-path var(--mask-duration, 780ms) cubic-bezier(0.22, 1, 0.36, 1) var(--mask-delay, 0ms),
+    transform var(--mask-duration, 780ms) cubic-bezier(0.22, 1, 0.36, 1) var(--mask-delay, 0ms),
+    opacity 420ms ease var(--mask-delay, 0ms);
+  will-change: transform, clip-path;
+}
+
+.mask-reveal-media[data-revealed="true"] .mask-reveal-inner {
+  clip-path: inset(0% 0 0 0 round 16px);
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-icon-float,
   .animate-gentle-float,
@@ -200,7 +308,12 @@ body {
   }
 
   .triptych-card,
-  .triptych-phone {
+  .triptych-phone,
+  .mask-reveal-text .mask-reveal-inner,
+  .mask-reveal-media .mask-reveal-inner {
     transition: none;
+    transform: none;
+    clip-path: none;
+    opacity: 1;
   }
 }

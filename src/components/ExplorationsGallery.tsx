@@ -62,7 +62,18 @@ export default function ExplorationsGallery() {
                   : undefined
               }
             >
-              {item.needsBg ? (
+              {item.videoSrc ? (
+                <video
+                  src={item.videoSrc}
+                  poster={item.src}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                />
+              ) : item.needsBg ? (
                 <div className="w-full p-[22px] sm:p-[26px] flex items-center justify-center">
                   <img
                     src={item.src}
@@ -166,7 +177,17 @@ export default function ExplorationsGallery() {
 
               {/* Viewport-Fit Media Stage — Zero Clipping, Exact Aspect Fit */}
               <div className="flex-1 min-h-0 px-7 sm:px-14 pb-8 sm:pb-12 flex items-center justify-center">
-                {selectedItem.needsBg ? (
+                {selectedItem.videoSrc ? (
+                  <video
+                    src={selectedItem.videoSrc}
+                    poster={selectedItem.src}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="max-w-full max-h-full w-auto h-auto object-contain block rounded-[14px] ring-1 ring-[rgba(120,119,116,0.22)] shadow-[0_12px_32px_-12px_rgba(15,23,42,0.12)]"
+                  />
+                ) : selectedItem.needsBg ? (
                   <div
                     className="w-full h-full rounded-[16px] overflow-hidden ring-1 ring-[rgba(120,119,116,0.22)] p-6 sm:p-10 flex items-center justify-center"
                     style={

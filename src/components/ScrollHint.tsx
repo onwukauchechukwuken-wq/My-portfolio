@@ -69,13 +69,13 @@ export default function ScrollHint() {
         }}
       />
 
-      {/* Soft elliptical radial cream fade matching #faf9f5 */}
+      {/* Soft elliptical radial fade matching page background */}
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-[126px]"
         style={{
           background:
-            "radial-gradient(68% 132% at 50% 132%, #faf9f5 0%, #faf9f5 48%, rgba(250, 249, 245, 0.82) 68%, rgba(250, 249, 245, 0.4) 84%, transparent 100%)",
+            "radial-gradient(68% 132% at 50% 132%, rgb(var(--bg-page-rgb)) 0%, rgb(var(--bg-page-rgb)) 48%, rgba(var(--bg-page-rgb), 0.82) 68%, rgba(var(--bg-page-rgb), 0.4) 84%, transparent 100%)",
         }}
       />
 
@@ -86,7 +86,7 @@ export default function ScrollHint() {
           onClick={handleClick}
           aria-label={LABEL}
           tabIndex={visible ? 0 : -1}
-          className={`group inline-flex items-center gap-[8px] px-[14px] py-[8px] font-geist text-[14px] sm:text-[15px] font-normal tracking-[-0.01em] text-[#78716c] hover:text-[#0f172a] transition-colors duration-200 cursor-pointer ${
+          className={`group inline-flex items-center gap-[8px] px-[14px] py-[8px] font-geist text-[14px] sm:text-[15px] font-normal tracking-[-0.01em] text-[var(--fg-tertiary)] hover:text-[var(--fg-primary)] transition-colors duration-200 cursor-pointer ${
             visible ? "pointer-events-auto" : "pointer-events-none"
           }`}
         >

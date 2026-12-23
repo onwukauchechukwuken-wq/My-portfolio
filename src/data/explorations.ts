@@ -7,6 +7,8 @@ export interface ExplorationItem {
   tag: string;
   description: string;
   src: string;
+  /** Optional looping 60fps demo video for animated UI explorations */
+  videoSrc?: string;
   width: number;
   height: number;
   needsBg: boolean;
@@ -24,6 +26,7 @@ export const explorations: ExplorationItem[] = [
     description:
       "A high-density financial analytics workspace balancing cashflow metrics, invoice aging, and expense limits with crisp dark-mode contrast and calm visual hierarchy.",
     src: "/assets/explorations-web/exp-20.jpg",
+    videoSrc: "/videos/exp-constellation.mp4",
     width: 3040,
     height: 1886,
     needsBg: false,
@@ -74,6 +77,7 @@ export const explorations: ExplorationItem[] = [
     description:
       "An interactive course workspace combining video playback, structured chapter playlists, and live class tabs into a distraction-free study layout.",
     src: "/assets/explorations-web/exp-32.jpg",
+    videoSrc: "/videos/exp-foresight.mp4",
     width: 3370,
     height: 2484,
     needsBg: false,
@@ -112,6 +116,7 @@ export const explorations: ExplorationItem[] = [
     description:
       "A modular marketing bento explaining agentic AI workflows, payment orchestration, and compounding intelligence through clean visual diagrams.",
     src: "/assets/explorations-web/exp-06.jpg",
+    videoSrc: "/videos/exp-capsule.mp4",
     width: 5760,
     height: 5144,
     needsBg: false,
@@ -188,6 +193,7 @@ export const explorations: ExplorationItem[] = [
     description:
       "Dark-mode exchange hero section pairing vibrant violet accents with live mobile trading previews and real-time coin market rows.",
     src: "/assets/explorations-web/exp-08.jpg",
+    videoSrc: "/videos/exp-alphawave.mp4",
     width: 7008,
     height: 5972,
     needsBg: false,
@@ -573,14 +579,14 @@ export const explorations: ExplorationItem[] = [
     id: "vault-escrow-icon",
     title: "Escrow Vault 3D Icon",
     category: "illustration",
-    tag: "Iconography · Vector",
+    tag: "Iconography · Motion",
     description:
       "Custom vector spot illustration representing locked escrow savings and secure milestone payouts.",
     src: "/assets/explorations-web/exp-49.png",
-    width: 818,
-    height: 881,
-    needsBg: true,
-    backdrop: "linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%)",
+    videoSrc: "/videos/exp-vault-coin.mp4",
+    width: 900,
+    height: 900,
+    needsBg: false,
   },
   {
     id: "fast-delivery-box",

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { projects } from "@/data/projects";
+import MaskReveal from "@/components/MaskReveal";
 
 export default function ProjectsSection() {
   return (
@@ -9,21 +10,25 @@ export default function ProjectsSection() {
     >
       {/* Section Heading */}
       <div className="max-w-[1074px] mx-auto pb-[48px] md:pb-[72px] lg:pb-[88px] flex flex-col items-center justify-center text-center">
-        <h2 className="font-editorial text-[30px] sm:text-[36px] lg:text-[40px] leading-[1.3] text-[#222227] font-normal">
-          <span className="inline-flex items-center justify-center gap-[8px] sm:gap-[10px] flex-wrap">
-            <span>Solving</span>
-            <span className="inline-block align-middle animate-icon-float">
-              <img
-                src="/assets/laptop-emoji.png"
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="inline-block w-[34px] h-[28px] sm:w-[41.47px] sm:h-[34.72px] object-cover translate-y-[2px]"
-              />
+        <h2 className="font-editorial text-[30px] sm:text-[36px] lg:text-[40px] leading-[1.3] text-[var(--fg-heading)] font-normal">
+          <MaskReveal variant="text" delay={0}>
+            <span className="inline-flex items-center justify-center gap-[8px] sm:gap-[10px] flex-wrap">
+              <span>Solving</span>
+              <span className="inline-block align-middle animate-icon-float">
+                <img
+                  src="/assets/laptop-emoji.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="inline-block w-[34px] h-[28px] sm:w-[41.47px] sm:h-[34.72px] object-cover translate-y-[2px]"
+                />
+              </span>
+              <span>Problems</span>
             </span>
-            <span>Problems</span>
-          </span>
-          <span className="block mt-1">That Actually Matter</span>
+          </MaskReveal>
+          <MaskReveal variant="text" delay={110}>
+            <span className="block mt-1">That Actually Matter</span>
+          </MaskReveal>
         </h2>
       </div>
 
@@ -36,7 +41,12 @@ export default function ProjectsSection() {
               className="flex flex-col lg:flex-row items-stretch gap-7 md:gap-10 lg:gap-[68px]"
             >
               {/* Left Details Column */}
-              <div className="w-full lg:w-[420.6px] shrink-0 flex flex-col justify-between gap-[28px] md:gap-[36px] lg:gap-[44px] py-1">
+              <MaskReveal
+                variant="text"
+                delay={40}
+                className="w-full lg:w-[420.6px] shrink-0"
+              >
+                <div className="w-full h-full flex flex-col justify-between gap-[28px] md:gap-[36px] lg:gap-[44px] py-1">
                 {/* Header + Description */}
                 <div className="flex flex-col gap-[18px]">
                   <div className="flex flex-col gap-[6px]">
@@ -132,12 +142,18 @@ export default function ProjectsSection() {
                     </span>
                   </Link>
                 </div>
-              </div>
+                </div>
+              </MaskReveal>
 
               {/* Right Visual Card */}
+              <MaskReveal
+                variant="media"
+                delay={140}
+                className={`flex-1 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto ${project.minHeightClass}`}
+              >
               {project.visualType === "video" && project.videoSrc ? (
                 <div
-                  className={`relative flex-1 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto ${project.minHeightClass} rounded-[16px] overflow-hidden bg-[#f0ede7] border border-[rgba(120,119,116,0.22)]`}
+                  className="relative size-full rounded-[16px] overflow-hidden bg-[var(--bg-card)] border border-[var(--stroke-subtle)]"
                 >
                   <video
                     src={project.videoSrc}
@@ -152,7 +168,7 @@ export default function ProjectsSection() {
                 </div>
               ) : project.visualType === "fan-stack" && project.fanImages ? (
                 <div
-                  className={`triptych-card flex-1 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto ${project.minHeightClass} rounded-[16px] border border-[rgba(120,119,116,0.22)]`}
+                  className="triptych-card size-full rounded-[16px] border border-[var(--stroke-subtle)]"
                 >
                   {/* 3 Upright Soft-Bezel Phones Anchored to Bottom Edge */}
                   <div className="absolute inset-0 flex items-end justify-center px-[5%] sm:px-[7%]">
@@ -198,7 +214,7 @@ export default function ProjectsSection() {
                 </div>
               ) : (
                 <div
-                  className={`relative flex-1 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto ${project.minHeightClass} rounded-[16px] overflow-hidden bg-[#f0ede7]`}
+                  className="relative size-full rounded-[16px] overflow-hidden bg-[var(--bg-card)]"
                 >
                   {project.visualType === "single" ? (
                     <img
@@ -231,6 +247,7 @@ export default function ProjectsSection() {
                   )}
                 </div>
               )}
+              </MaskReveal>
             </article>
           ))}
       </div>

@@ -77,12 +77,28 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const themeInitScript = `
+    (function() {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  `;
+
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${eightiesComeback.variable} ${lato.variable} ${geist.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#faf9f5] text-[#0f172a] antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--fg-primary)] antialiased">
         <SmoothScroll />
         <Navbar />
         <main className="flex-1 w-full">

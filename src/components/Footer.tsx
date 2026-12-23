@@ -57,7 +57,7 @@ export default function Footer() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="inline-block bg-[#0f172a] w-[26px] h-[38px] sm:w-[34px] sm:h-[50px] md:w-[41.81px] md:h-[60.97px] shrink-0 transition-transform duration-300 hover:scale-110 hover:-rotate-3"
+                    className="inline-block bg-[var(--fg-primary)] w-[26px] h-[38px] sm:w-[34px] sm:h-[50px] md:w-[41.81px] md:h-[60.97px] shrink-0 transition-transform duration-300 hover:scale-110 hover:-rotate-3"
                     style={{
                       maskImage: 'url("/assets/footer-avatar-mask.png")',
                       WebkitMaskImage: 'url("/assets/footer-avatar-mask.png")',
@@ -120,7 +120,7 @@ export default function Footer() {
                       alt=""
                       width={12}
                       height={12}
-                      className="size-[12px] shrink-0 transition-transform duration-200 group-hover:scale-110"
+                      className="size-[12px] shrink-0 transition-transform duration-200 group-hover:scale-110 theme-icon"
                     />
                   </button>
                   {copied && (
@@ -143,7 +143,7 @@ export default function Footer() {
                       alt=""
                       width={10}
                       height={10}
-                      className="size-[10px] shrink-0 transition-transform duration-200 group-hover:translate-x-[1.5px] group-hover:-translate-y-[1.5px]"
+                      className="size-[10px] shrink-0 transition-transform duration-200 group-hover:translate-x-[1.5px] group-hover:-translate-y-[1.5px] theme-icon"
                     />
                   </>
                 );

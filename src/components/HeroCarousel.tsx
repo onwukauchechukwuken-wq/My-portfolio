@@ -188,7 +188,7 @@ export default function HeroCarousel() {
   const renderCard = (card: PreviewCard, key: string) => (
     <div
       key={key}
-      className="relative shrink-0 w-[88vw] sm:w-[560px] lg:w-[660px] h-[300px] sm:h-[360px] lg:h-[400px] bg-[#f0ede7] border border-[rgba(120,119,116,0.4)] rounded-[24px] overflow-hidden flex items-center justify-center"
+      className="relative shrink-0 w-[88vw] sm:w-[560px] lg:w-[660px] h-[300px] sm:h-[360px] lg:h-[400px] bg-[var(--bg-card)] border border-[var(--stroke-card)] rounded-[24px] overflow-hidden flex items-center justify-center"
     >
       {card.type === "single" ? (
         <div
