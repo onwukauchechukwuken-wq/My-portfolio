@@ -170,46 +170,86 @@ export default function ResourcesClient() {
               href={tool.href}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={tool.name}
               style={{ backgroundColor: tool.darkBg ?? "#111827" }}
-              className="group relative block h-[290px] rounded-[22px] overflow-hidden shadow-[0_14px_34px_-22px_rgba(15,23,42,0.28)]"
+              className="group relative block h-[290px] rounded-[20px] overflow-hidden shadow-[0_14px_34px_-22px_rgba(15,23,42,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f172a] focus-visible:ring-offset-2"
             >
               {tool.previewImage ? (
-                <img
-                  src={tool.previewImage}
-                  alt={`${tool.name} preview`}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                />
+                <>
+                  <img
+                    src={tool.previewImage}
+                    alt={`${tool.name} preview`}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 size-full object-cover object-top block"
+                  />
+                  {/* Progressive bottom blur layer on hover (Rachel How style) */}
+                  <img
+                    src={tool.previewImage}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    style={{
+                      WebkitMaskImage:
+                        "linear-gradient(transparent 52%, black 88%, black 100%)",
+                      maskImage:
+                        "linear-gradient(transparent 52%, black 88%, black 100%)",
+                    }}
+                    className="pointer-events-none absolute inset-0 size-full object-cover object-top block blur-[8px] scale-[1.06] opacity-0 transition-opacity duration-[350ms] group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+                  />
+                </>
               ) : (
                 <div className="absolute inset-0 p-[28px] flex flex-col justify-between bg-gradient-to-br from-[#18181b] via-[#111113] to-[#27272a]">
                   <div className="flex items-center justify-between text-white/40 font-geist text-[11px] uppercase tracking-[0.12em]">
                     <span>W. Awards</span>
                     <span>Site of the Day</span>
                   </div>
-                  <div className="font-editorial text-[52px] leading-none text-white/90 tracking-[-0.03em] transition-transform duration-500 group-hover:scale-[1.03]">
+                  <div className="font-editorial text-[52px] leading-none text-white/90 tracking-[-0.03em]">
                     W.
                   </div>
                   <div className="h-[24px]" />
                 </div>
               )}
 
-              <div className="absolute inset-x-0 bottom-0 p-[20px] pt-[64px] bg-gradient-to-t from-black/85 via-black/55 to-transparent flex items-end justify-between gap-4">
-                <div className="flex flex-col gap-[3px] min-w-0">
-                  <h3 className="font-editorial text-[24px] leading-[1.2] text-white font-medium">
-                    {tool.name}
-                  </h3>
-                  <p className="text-[13.5px] leading-[1.45] text-white/80 line-clamp-2">
-                    {tool.note}
-                  </p>
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="size-[36px] rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white grid place-items-center text-[15px] shrink-0 transition-all duration-200 group-hover:bg-white group-hover:text-[#0f172a]"
-                >
-                  ↗
-                </span>
+              {/* Dark gradient scrim fading in on hover */}
+              <div
+                aria-hidden="true"
+                style={{
+                  background:
+                    "linear-gradient(rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.28) 54%, rgba(0,0,0,0.62) 100%)",
+                }}
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[350ms] group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+              />
+
+              {/* Headline only (fades in on hover) */}
+              <div className="pointer-events-none absolute bottom-[22px] left-[22px] right-[68px] z-10 opacity-0 transition-opacity duration-[350ms] group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
+                <h3 className="font-editorial text-[23px] leading-[1.2] text-white font-normal tracking-normal">
+                  {tool.name}
+                </h3>
               </div>
+
+              {/* Frosted circular arrow button (fades in on hover) */}
+              <span
+                aria-hidden="true"
+                className="absolute bottom-[18px] right-[18px] z-20 size-[36px] rounded-full bg-[#1c1c1e]/45 border border-white/30 backdrop-blur-[18px] backdrop-saturate-[1.2] shadow-[0_1px_2px_rgba(0,0,0,0.12)] text-white grid place-items-center opacity-0 transition-all duration-[350ms] group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 hover:bg-[#1c1c1e]/60 hover:border-white/45"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M3.5 10.5L10.5 3.5M10.5 3.5H4.75M10.5 3.5V9.25"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
             </a>
           ))}
         </div>
